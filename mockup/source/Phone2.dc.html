@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maia García Sacharow – phone, part 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#2fb6c9;text-decoration:none}a:hover{color:#5fcbda}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #333336;padding:14px 12px;text-align:left;white-space:nowrap}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 390px; background: #000; color: #f5f5f7; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.47; letter-spacing: -0.374px">
+
+<!-- HEADER (sticky, repeated for context) -->
+<header style="position: sticky; top: 0; z-index: 10; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; background: rgba(14,14,14,0.86); backdrop-filter: blur(20px); border-bottom: 1px solid #282828">
+<a href="#" style="color: #f5f5f7; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 17px; white-space: nowrap">Maia García Sacharow</a>
+<div style="display: flex; align-items: center; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8)">EN</span>
+<button aria-label="Open menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+</div>
+</header>
+
+<!-- 7 NATIONAL TEAM -->
+<section id="national" style="padding: 56px 20px 56px">
+<h2 style="margin: 0 0 24px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.07; letter-spacing: -0.8px">German National Team</h2>
+<div data-picture-slot="" style="aspect-ratio: 16 / 9; border-radius: 20px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 13px">[PHOTO – national team uniform]</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #86868b">Photo: <a href="https://www.instagram.com/bypatrickmohr/">© Patrick Mohr</a></p>
+<div style="margin-top: 28px; background: #1d1d1f; border-radius: 20px; padding: 18px 8px 8px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; color: #86868b; padding: 0 12px 6px"><span>[NATIONAL TEAM TOURNAMENTS]</span><span aria-hidden="true">→</span></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 560px; font-size: 14px">
+<thead><tr>
+<th scope="col" style="width: 13%; font-size: 12px; font-weight: 600; color: #86868b">Year</th>
+<th scope="col" style="width: 22%; font-size: 12px; font-weight: 600; color: #86868b">Team (U18/U22)</th>
+<th scope="col" style="width: 26%; font-size: 12px; font-weight: 600; color: #86868b">Tournament</th>
+<th scope="col" style="width: 16%; font-size: 12px; font-weight: 600; color: #86868b">Result</th>
+<th scope="col" style="width: 23%; font-size: 12px; font-weight: 600; color: #86868b">[KEY STATS]</th>
+</tr></thead>
+<tbody>
+<tr><td>[YEAR]</td><td>[TEAM]</td><td>[TOURNAMENT]</td><td>[RESULT]</td><td style="color: #86868b">[KEY STATS]</td></tr>
+<tr><td>[YEAR]</td><td>[TEAM]</td><td>[TOURNAMENT]</td><td>[RESULT]</td><td style="color: #86868b">[KEY STATS]</td></tr>
+<tr><td>[YEAR]</td><td>[TEAM]</td><td>[TOURNAMENT]</td><td>[RESULT]</td><td style="color: #86868b">[KEY STATS]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 8 GAME HIGHLIGHTS -->
+<section id="highlights" style="background: linear-gradient(#1d1d1f, #000 288px); padding: 56px 20px 56px">
+<h2 style="margin: 0 0 24px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.07; letter-spacing: -0.8px">Game Highlights</h2>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{videos}}" as="v" hint-placeholder-count="3">
+<div>
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 18px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 13px">{{v.label}}
+<span aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(245,245,247,0.92); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2v10l8-5z" fill="#000"></path></svg></span>
+</div>
+<div style="margin-top: 10px; font-size: 17px; font-weight: 600">[GAME TITLE]</div>
+<div style="font-size: 14px; color: #86868b">[DATE]</div>
+</div>
+</sc-for>
+</div>
+<button onClick="{{toggle}}" style="display: block; width: 100%; margin-top: 28px; min-height: 48px; border-radius: 9999px; border: 0; background: transparent; box-shadow: rgb(110,110,115) 0 0 0 1px; color: #f5f5f7; font: 500 15px Inter, sans-serif; cursor: pointer">{{toggleLabel}}</button>
+</section>
+
+<!-- 9 COACHES -->
+<section id="coaches" style="padding: 56px 20px 56px">
+<h2 style="margin: 0 0 24px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.07; letter-spacing: -0.8px">Coaches</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<figure style="margin: 0; background: #1d1d1f; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div data-picture-slot="" style="width: 80px; height: 80px; border-radius: 50%; background: #3a3a3d; display: flex; align-items: center; justify-content: center; text-align: center; color: #a1a1a6; font-size: 9px; line-height: 1.2">[COACH PHOTO 1]</div>
+<blockquote style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.4; color: #d2d2d7"><span aria-hidden="true" style="display: block; font-size: 48px; line-height: 0.6; color: #f92b40; margin-bottom: 6px">“</span>[QUOTE – SPORT DIRECTOR ABOUT MAIA]</blockquote>
+<figcaption style="padding-top: 14px; border-top: 1px solid #333336"><div style="font-size: 16px; font-weight: 600; color: #f5f5f7">[NAME]</div><div style="margin-top: 2px; font-size: 13px; color: #a1a1a6">Sport Director, Sportinternat Paderborn</div></figcaption>
+</figure>
+<figure style="margin: 0; background: #1d1d1f; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div data-picture-slot="" style="width: 80px; height: 80px; border-radius: 50%; background: #3a3a3d; display: flex; align-items: center; justify-content: center; text-align: center; color: #a1a1a6; font-size: 9px; line-height: 1.2">[COACH PHOTO 2]</div>
+<blockquote style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.4; color: #d2d2d7"><span aria-hidden="true" style="display: block; font-size: 48px; line-height: 0.6; color: #f92b40; margin-bottom: 6px">“</span>[QUOTE – NATIONAL TEAM U15/U18 COACH ABOUT MAIA]</blockquote>
+<figcaption style="padding-top: 14px; border-top: 1px solid #333336"><div style="font-size: 16px; font-weight: 600; color: #f5f5f7">[NAME]</div><div style="margin-top: 2px; font-size: 13px; color: #a1a1a6">Coach, German National Team U15/U18</div></figcaption>
+</figure>
+<figure style="margin: 0; background: #1d1d1f; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div data-picture-slot="" style="width: 80px; height: 80px; border-radius: 50%; background: #3a3a3d; display: flex; align-items: center; justify-content: center; text-align: center; color: #a1a1a6; font-size: 9px; line-height: 1.2">[COACH PHOTO 3]</div>
+<blockquote style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.4; color: #d2d2d7"><span aria-hidden="true" style="display: block; font-size: 48px; line-height: 0.6; color: #f92b40; margin-bottom: 6px">“</span>[QUOTE – NATIONAL TEAM U22 COACH ABOUT MAIA]</blockquote>
+<figcaption style="padding-top: 14px; border-top: 1px solid #333336"><div style="font-size: 16px; font-weight: 600; color: #f5f5f7">[NAME]</div><div style="margin-top: 2px; font-size: 13px; color: #a1a1a6">Coach, German National Team U22</div></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- 10 MEDIA KIT -->
+<section id="media" style="background: linear-gradient(#1d1d1f, #000 288px); padding: 56px 20px 56px">
+<h2 style="margin: 0 0 24px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.07; letter-spacing: -0.8px">Media Kit</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 1]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 2]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 3]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 4]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 5]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 6]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 7]</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; border-radius: 16px; background: #2a2a2d; display: flex; align-items: center; justify-content: center; color: #86868b; font-size: 12px">[PHOTO 8]</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
+<a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; border-radius: 170px; background: #0191a5; color: #fff; font-size: 15px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v9M3 6l4 4 4-4M1 13h12" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>Download player profile (PDF)</a>
+<a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; border-radius: 9999px; box-shadow: rgb(110,110,115) 0 0 0 1px; color: #f5f5f7; font-size: 15px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v9M3 6l4 4 4-4M1 13h12" stroke="#f5f5f7" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>Download photo pack</a>
+</div>
+</section>
+
+<!-- 11 CONTACT -->
+<section id="contact" style="padding: 48px 20px 56px">
+<form style="background: #1d1d1f; border-radius: 24px; padding: 28px 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0 0 6px; text-align: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.4px">Contact</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a1a1a6">Name<input type="text" style="height: 48px; padding: 0 18px; border-radius: 980px; border: 1px solid #6e6e73; background: rgba(255,255,255,0.04); color: #f5f5f7; font: 400 17px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a1a1a6">Email<input type="email" style="height: 48px; padding: 0 18px; border-radius: 980px; border: 1px solid #6e6e73; background: rgba(255,255,255,0.04); color: #f5f5f7; font: 400 17px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a1a1a6">Message<textarea rows="4" style="padding: 12px 18px; border-radius: 18px; border: 1px solid #6e6e73; background: rgba(255,255,255,0.04); color: #f5f5f7; font: 400 17px Inter, sans-serif"></textarea></label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d2d2d7; min-height: 44px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #0191a5; margin: 0">I agree to the privacy policy</label>
+<button type="button" style="min-height: 48px; border-radius: 170px; border: 0; background: #0191a5; color: #fff; font: 500 17px Inter, sans-serif; cursor: pointer">Send</button>
+</form>
+</section>
+
+<!-- 12 FOOTER -->
+<footer style="border-top: 1px solid #333336; background: #0e0e0e; padding: 32px 20px 40px; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 19px; font-weight: 600">Maia García Sacharow</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center">
+<a href="#" style="color: rgba(255,255,255,0.8); min-height: 44px; display: inline-flex; align-items: center">Impressum</a>
+<a href="#" style="color: rgba(255,255,255,0.8); min-height: 44px; display: inline-flex; align-items: center">Privacy Policy</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; box-shadow: rgb(110,110,115) 0 0 0 1px; color: #f5f5f7">[INSTAGRAM]</a>
+</nav>
+<div style="font-size: 12px; color: #86868b">© [YEAR] Maia García Sacharow</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { slide: 0, all: false }; }
+  renderVals() {
+    const s = this.state.slide || 0;
+    const n = 6;
+    const count = this.state.all ? 12 : 3;
+    const videos = [];
+    for (let i = 0; i < count; i++) videos.push({ label: '[VIDEO ' + (i + 1) + ']' });
+    const dots = [];
+    for (let i = 0; i < n; i++) dots.push({ bg: i === s ? '#f5f5f7' : '#6e6e73' });
+    return {
+      slideLabel: '[PHOTO ' + (s + 1) + ']',
+      dots,
+      prev: () => this.setState({ slide: (s + n - 1) % n }),
+      next: () => this.setState({ slide: (s + 1) % n }),
+      videos,
+      toggle: () => this.setState({ all: !this.state.all }),
+      toggleLabel: this.state.all ? 'Show fewer' : 'Show all highlights'
+    };
+  }
+}
+</script>
+</body>
+</html>
