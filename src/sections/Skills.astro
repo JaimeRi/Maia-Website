@@ -1,0 +1,94 @@
+---
+import VideoEmbed from '../components/VideoEmbed.astro';
+import { t, type Lang } from '../lib/i18n';
+import stats from '../data/stats.json';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const v = media.skillsVideo;
+---
+<section id="skills" class="section section--band skills" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 id="skills-title" class="section-title">{d.skills.title}</h2>
+    <div class="skills__grid">
+      <VideoEmbed
+        title={d.skills.videoTitle}
+        label={d.skills.videoLabel}
+        playLabel={d.ui.playVideo}
+        youtube={v.youtube}
+        vimeo={v.vimeo}
+        mp4={v.mp4}
+        poster={v.poster}
+        posterAlt={v.posterAlt}
+        id="skills"
+        ratio="9 / 16"
+        placeholderAlign="bottom"
+        sizes="(min-width: 700px) 380px, 100vw"
+        class="skills__video"
+      />
+      <dl class="skills__cards">
+        {stats.skills.map((s) => {
+          const isPlaceholder = s.value.startsWith('[');
+          return (
+            <div class="skill-card">
+              <dt>{d.statLabels[s.key as keyof typeof d.statLabels]}</dt>
+              <dd class:list={['display', s.accent && 'accent', isPlaceholder && 'is-placeholder', s.value.length > 9 && 'is-long']}>{s.value}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Phone: tall video first (full width), cards below. From 700px: video left, cards right, same height. */
+  .skills :global(.skills__video) { --video-radius: 20px; width: 100%; max-width: 440px; margin-inline: auto; }
+  /* Play button sits low on the field, so it doesn't cover her swing on the poster. */
+  .skills :global(.skills__video .video__play) { top: 84%; }
+  .skills__grid { display: grid; gap: 16px; }
+  .skills__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px;
+    border-radius: var(--radius-card-s);
+    background: #000;
+    box-shadow: 0 0 0 1px var(--color-keyline);
+  }
+  dt { font-size: 12px; line-height: 1.3; color: var(--color-text-faint); }
+  dd {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  dd.is-long { font-size: 22px; }
+  dd.is-placeholder { font-size: 20px; color: var(--color-text-faint); }
+
+  @media (min-width: 700px) {
+    .skills__grid { grid-template-columns: clamp(220px, min(32vw, (100svh - 140px) * 0.5625), 380px) minmax(0, 1fr); /* whole video fits on short laptop screens */ gap: 20px; align-items: stretch; }
+    .skills :global(.skills__video) { max-width: none; margin: 0; }
+    /* Cards fill the video's height: 4 rows of 2. */
+    .skills__cards { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .skills__grid { gap: 24px; }
+    .skills :global(.skills__video) { --video-radius: var(--radius-card); }
+    .skills__cards { gap: 12px; }
+    .skill-card { padding: 20px 22px; border-radius: 20px; }
+    dt { font-size: 13px; }
+    dd { font-size: 32px; }
+    dd.is-long { font-size: 28px; }
+    dd.is-placeholder { font-size: 24px; }
+  }
+</style>

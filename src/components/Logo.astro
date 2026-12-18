@@ -1,0 +1,42 @@
+---
+/** Club / school logo. Grey labelled box until a logo file is set in src/data/media.json. Links when a URL is set. */
+import Media from './Media.astro';
+
+interface Props {
+  name: string;
+  label: string;
+  src?: string;
+  url?: string;
+  class?: string;
+}
+const { name, label, src, url, class: cls } = Astro.props;
+const Tag = url ? 'a' : 'div';
+---
+<Tag class:list={['logo', !src && 'logo--empty', cls]} href={url || undefined} aria-label={url ? name : undefined}>
+  {src ? (
+    <Media src={src} alt={name} label={label} fit="contain" class="logo__media" />
+  ) : (
+    <span class="logo__label" aria-hidden={url ? 'true' : undefined}>{label}</span>
+  )}
+</Tag>
+
+<style>
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 10px;
+    background: var(--color-logo-placeholder);
+    color: #c7c7cc;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    padding: 0 4px;
+    letter-spacing: 0;
+  }
+  a.logo:hover { text-decoration: none; color: #fff; box-shadow: 0 0 0 1px var(--color-slate); }
+  .logo:not(.logo--empty) { background: transparent; }
+  .logo :global(.logo__media) { width: 100%; height: 100%; }
+</style>

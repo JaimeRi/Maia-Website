@@ -1,0 +1,127 @@
+---
+import { getImage } from 'astro:assets';
+import Media from '../components/Media.astro';
+import Icon from '../components/Icon.astro';
+import { t, type Lang } from '../lib/i18n';
+import { findAsset } from '../lib/assets';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+
+// Large versions for the lightbox (only for photos that exist).
+const photos = await Promise.all(
+  media.gallery.map(async (p, i) => {
+    const label = d.mediaKit.photoLabel.replace('{n}', String(i + 1));
+    const asset = findAsset(p.src);
+    const large = asset ? await getImage({ src: asset, width: Math.min(asset.width, 2000), format: 'webp' }) : undefined;
+    return { ...p, label, large: large?.src, alt: p.alt || '[ALT TEXT]' };
+  }),
+);
+---
+<section id="media" class="section section--band media-kit" aria-labelledby="media-title">
+  <div class="container">
+    <div class="media-kit__head">
+      <h2 id="media-title" class="section-title">{d.mediaKit.title}</h2>
+      <div class="media-kit__actions">
+        <a class="btn btn--primary" href={media.downloads.profile} download><Icon name="download" />{d.mediaKit.downloadProfile}</a>
+        <a class="btn btn--outline" href={media.downloads.photos} download><Icon name="download" />{d.mediaKit.downloadPhotos}</a>
+      </div>
+    </div>
+    <ul class="media-kit__gallery">
+      {photos.map((p) => (
+        <li>
+          {p.large ? (
+            <a class="media-kit__item" href={p.large} data-lightbox data-alt={p.alt} aria-label={`${d.ui.enlargePhoto}: ${p.alt}`}>
+              <Media src={p.src} alt={p.alt} label={p.label} sizes="(min-width: 1024px) 290px, 50vw" class="media-kit__photo" />
+            </a>
+          ) : (
+            <Media src={p.src} alt={p.alt} label={p.label} class="media-kit__photo" />
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label={d.mediaKit.title}>
+    <button type="button" class="btn btn--outline lightbox__close" data-lightbox-close>{d.ui.close}</button>
+    <img class="lightbox__img" alt="" data-lightbox-img />
+  </dialog>
+</section>
+
+<style>
+  .media-kit__head { display: flex; flex-direction: column; }
+  .media-kit__actions {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .media-kit__gallery {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Phone: title, gallery, then full-width buttons. */
+  .container { display: flex; flex-direction: column; }
+  .media-kit__head { display: contents; }
+  .media-kit__head .section-title { order: 0; }
+  .media-kit :global(.media-kit__photo) { aspect-ratio: 4 / 3; --radius: 16px; }
+  .media-kit__item { display: block; border-radius: 16px; }
+  .media-kit__item:hover :global(img) { transform: scale(1.03); }
+  .media-kit__item :global(img) { transition: transform .4s ease; }
+
+  @media (min-width: 768px) {
+    .container { display: block; }
+    .media-kit__head { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+    .media-kit__head .section-title { margin: 0; }
+    .media-kit__actions { flex-direction: row; flex-wrap: wrap; margin: 0; gap: 12px; }
+    .media-kit__gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .media-kit :global(.media-kit__photo) { --radius: 20px; }
+    .media-kit__item { border-radius: 20px; }
+  }
+
+  .lightbox {
+    width: min(100vw - 32px, 1400px);
+    max-height: calc(100svh - 32px);
+    padding: 56px 0 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(0, 0, 0, 0.9); }
+  .lightbox__img {
+    width: 100%;
+    max-height: calc(100svh - 120px);
+    object-fit: contain;
+    border-radius: var(--radius-card-s);
+  }
+  .lightbox__close { position: absolute; top: 0; right: 0; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  const img = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  if (dialog && img && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = link.href;
+        img.alt = link.dataset.alt || '';
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    // Click on the backdrop closes too. Esc is handled by <dialog> itself.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => img.removeAttribute('src'));
+  }
+</script>

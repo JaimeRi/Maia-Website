@@ -1,0 +1,28 @@
+---
+/** Impressum / Privacy Policy placeholder page. The owner supplies the legal text (src/i18n/<lang>.json → legal). */
+import Layout from '../layouts/Layout.astro';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; page: 'impressum' | 'privacy' }
+const { lang, page } = Astro.props;
+const l = t(lang).legal;
+const title = page === 'impressum' ? l.impressumTitle : l.privacyTitle;
+const text = page === 'impressum' ? l.impressumText : l.privacyText;
+---
+<Layout lang={lang} page={page} title={title}>
+  <section class="section legal">
+    <div class="container legal__inner">
+      <h1 class="section-title">{title}</h1>
+      <div class="legal__text">
+        {text.split(/\n{2,}/).map((para) => <p>{para}</p>)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal { min-height: 60vh; }
+  .legal__inner { max-width: 760px; }
+  .legal__text { color: var(--color-text-soft); line-height: 1.6; }
+  .legal__text p + p { margin-top: 1em; }
+</style>

@@ -1,0 +1,52 @@
+---
+import Media from '../components/Media.astro';
+import { t, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div>
+      <h2 id="about-title" class="about__label">{d.about.label}</h2>
+      <p class="about__text">{d.about.text}</p>
+    </div>
+    <Media
+      src={media.about.src}
+      alt={media.about.alt}
+      label={d.about.photoLabel}
+      ratio="4 / 5"
+      sizes="(min-width: 1024px) 460px, 100vw"
+      class="about__photo"
+    />
+  </div>
+</section>
+
+<style>
+  .about__grid { display: grid; gap: 28px; }
+  .about :global(.about__photo) { --radius: 22px; }
+  .about__label {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-faint);
+  }
+  .about__text {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.2px;
+  }
+  @media (min-width: 768px) {
+    .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: center; }
+  }
+  @media (min-width: 1024px) {
+    .about__grid { grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; }
+    .about__label { margin-bottom: 20px; font-size: 21px; letter-spacing: 0.2px; }
+    .about__text { font-size: var(--text-lead); line-height: 1.36; letter-spacing: -0.3px; }
+    .about :global(.about__photo) { --radius: var(--radius-card); }
+  }
+</style>

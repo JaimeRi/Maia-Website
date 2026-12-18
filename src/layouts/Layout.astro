@@ -1,0 +1,95 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/inter-tight/700.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import interTight700 from '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { languages, langCodes, t, pagePath, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+import stats from '../data/stats.json';
+
+interface Props {
+  lang: Lang;
+  page?: '' | 'impressum' | 'privacy';
+  title?: string;
+}
+const { lang, page = '', title } = Astro.props;
+const d = t(lang);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(pagePath(lang, page), site).href;
+const pageTitle = title ? `${title} – Maia García Sacharow` : d.seo.title;
+
+// Open Graph image: put og.jpg (1200×630) in public/ and it is used automatically.
+import { existsSync } from 'node:fs';
+const ogImage = existsSync('public/og.jpg') ? new URL('/og.jpg', site).href : undefined;
+
+// Person JSON-LD – only facts from content/content.en.md.
+const birth = stats.skills.find((s) => s.key === 'birthGraduation')?.value.split('/')[0].trim();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Maia García Sacharow',
+  url: new URL('/', site).href,
+  jobTitle: 'Catcher',
+  description: t('en').hero.text,
+  ...(birth && /^\d{4}$/.test(birth) ? { birthDate: birth } : {}),
+  memberOf: {
+    '@type': 'SportsTeam',
+    name: 'Untouchables Paderborn',
+    sport: 'Softball',
+    url: media.heroLogos[0].url,
+  },
+  ...(media.instagram ? { sameAs: [media.instagram] } : {}),
+};
+---
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={d.seo.description} />
+    <link rel="canonical" href={canonical} />
+    {langCodes.map((code) => (
+      <link rel="alternate" hreflang={languages[code].htmlLang} href={new URL(pagePath(code, page), site).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(pagePath('en', page), site).href} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <!-- No favicon supplied yet: the empty data URL stops browsers requesting /favicon.ico. Replace with <link rel="icon" href="/favicon.svg"> when one exists. -->
+    <link rel="icon" href="data:," />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={d.seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={d.seo.ogImageAlt} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    <link rel="preload" href={interTight700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+
+    {page === '' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{d.ui.skipToContent}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

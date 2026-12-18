@@ -50,7 +50,7 @@ Label: About
 - Title: **Bundesliga 2026**
 - Subtitle: 20 games in regular season
 - **Offense** (left on desktop)
-  - Highlight cards (large, accent colour): AVG .415 · OBP .506 · OPS 1.198 · Stolen bases 15
+  - Highlight cards (large, accent colour): AVG .415 · OBP .506 · OPS 1.199 · Stolen bases 15
   - Small cards: Runs 30 · Hits 27 · RBI 16 · Home runs 2 · Doubles 8 · Triples 2 · SLG .692
 - **Defense** (right on desktop): Fielding .993 · Passed balls 3 · Runners caught stealing 8
 - Below the band: "Official stats:" + link https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/statistiken-softball-bundesliga-nord/

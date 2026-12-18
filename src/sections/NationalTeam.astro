@@ -1,0 +1,240 @@
+---
+import Media from '../components/Media.astro';
+import Icon from '../components/Icon.astro';
+import { t, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+// Tournament stats come straight from the CSV (one row per tournament). Edit the CSV to update the table.
+import csv from '../data/national-team.csv?raw';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const n = d.national;
+
+/** Small CSV reader (handles quoted fields with commas). */
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some((v) => v.trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some((v) => v.trim() !== '')) rows.push(row);
+  return rows;
+}
+
+const [header, ...rows] = parseCsv(csv.replace(/^﻿/, ''));
+const col = (name: string) => header.indexOf(name);
+const iTournament = col('Tournament');
+const iYear = col('Year');
+// Stat columns, in CSV order. The last three are catching / fielding stats.
+const defenseCols = ['FLDP', 'SBA', 'CS'];
+const iHost = col('Host');
+const statCols = header.filter((h) => !['Tournament', 'Year', 'Host'].includes(h));
+const offenseCols = statCols.filter((h) => !defenseCols.includes(h));
+const fieldCols = statCols.filter((h) => defenseCols.includes(h));
+const keyCols = ['AVG', 'SLG', 'OPS'];
+// Host-country flags (simple SVGs, 3:2). Add a country here if a new host appears in the CSV's "Host" column.
+const FLAGS: Record<string, string> = {
+  CZ: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v1H0z"/><path fill="#d7141a" d="M0 1h3v1H0z"/><path fill="#11457e" d="M0 0l1.5 1L0 2z"/></svg>',
+  ES: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>',
+  FR: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#002395" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ed2939" d="M2 0h1v2H2z"/></svg>',
+};
+const countryName = (code: string) => n.countries[code.trim() as keyof typeof n.countries] ?? code;
+// Rates are shown like the Bundesliga cards: .368 instead of 0.368.
+const fmt = (v: string) => v.trim().replace(/^0(?=\.\d)/, '');
+---
+<section id="national" class="section national" aria-labelledby="national-title">
+  <div class="container">
+    <h2 id="national-title" class="section-title">{n.title}</h2>
+    <div class="national__grid">
+      <figure class="national__photo">
+        {/* The photo is cropped (object-fit: cover) from a landscape image, so on desktop the image is drawn about 700px wide even though the column is 300px: "sizes" must say so or the browser picks a too-small file. */}
+        <Media src={media.nationalTeam.src} alt={media.nationalTeam.alt} label={n.photoLabel} sizes="(min-width: 1024px) 720px, 100vw" class="national__media" imgClass="national__img" />
+        <figcaption>{n.photoCredit} <a href={media.photographerUrl} rel="noopener">{n.photographer}</a></figcaption>
+      </figure>
+
+      <div class="national__panel">
+        <div class="national__scroll" role="region" aria-labelledby="national-table-title" tabindex="0" data-scroll-table>
+          <table>
+            <caption id="national-table-title" class="visually-hidden">{n.title}</caption>
+            <thead>
+              <tr class="national__groups">
+                <th scope="col" rowspan="2" class="national__sticky national__th-name">{n.colTournament}</th>
+                <th scope="colgroup" colspan={offenseCols.length}>{d.bundesliga.offense}</th>
+                <th scope="colgroup" colspan={fieldCols.length} class="national__group-start">{d.bundesliga.defense}</th>
+              </tr>
+              <tr>
+                {[...offenseCols, ...fieldCols].map((h) => (
+                  <th scope="col" class:list={['num', keyCols.includes(h) && 'is-key', h === fieldCols[0] && 'national__group-start']}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <th scope="row" class="national__sticky national__name">
+                    <span class="national__tournament">{r[iTournament]}</span>
+                    <span class="national__year">
+                      {r[iHost] && FLAGS[r[iHost].trim()] && (
+                        <span class="national__flag" role="img" aria-label={`${n.host}: ${countryName(r[iHost])}`} title={countryName(r[iHost])} set:html={FLAGS[r[iHost].trim()]} />
+                      )}
+                      <span class="visually-hidden">{n.colYear}: </span>{r[iYear]}
+                    </span>
+                  </th>
+                  {[...offenseCols, ...fieldCols].map((h) => {
+                    const v = r[col(h)] ?? '';
+                    return (
+                      <td class:list={['num', keyCols.includes(h) && 'is-key', h === fieldCols[0] && 'national__group-start', !v.trim() && 'is-empty']}>
+                        {v.trim() ? fmt(v) : '–'}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="national__hint" aria-hidden="true" data-scroll-hint hidden>
+          <Icon name="arrow" size={14} />
+        </div>
+      </div>
+      <p class="source-line national__source">{n.source} <a href={media.nationalStatsUrl}>{n.sourceLink}</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Show the → hint only while the table is wider than its box and not scrolled to the end.
+  document.querySelectorAll<HTMLElement>('[data-scroll-table]').forEach((box) => {
+    const hint = box.parentElement?.querySelector<HTMLElement>('[data-scroll-hint]');
+    if (!hint) return;
+    const update = () => { hint.hidden = box.scrollWidth - box.clientWidth - box.scrollLeft < 8; };
+    box.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(box);
+    update();
+  });
+</script>
+
+<style>
+  .national__grid { display: grid; gap: 24px; align-items: center; }
+  .national :global(.national__media) { aspect-ratio: 16 / 9; --radius: 22px; }
+  /* Photo: Maia and the coach sit in the left half of the landscape photo. */
+  .national :global(.national__img) { object-position: 30% 45%; }
+  figcaption { margin-top: 12px; font-size: 12px; color: var(--color-text-faint); }
+  figcaption a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+
+  .national__panel {
+    position: relative;
+    min-width: 0;
+    padding: 8px 0;
+    border-radius: 22px;
+    background: var(--color-panel);
+    box-shadow: 0 0 0 1px var(--color-steel);
+    overflow: hidden;
+  }
+  .national__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .national__scroll:focus-visible { outline: 2px solid var(--color-link); outline-offset: -2px; border-radius: 22px; }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+  th, td { padding: 14px 10px; border-bottom: 1px solid var(--color-steel); white-space: nowrap; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-size: 12px; font-weight: 600; color: var(--color-text-faint); text-align: right; vertical-align: bottom; }
+  .national__groups th {
+    padding-bottom: 6px;
+    border-bottom: 0;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-text-muted);
+  }
+  .national__groups th[scope='colgroup'] { padding-left: 10px; }
+  .national__th-name { text-align: left !important; }
+
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--color-text-soft);
+  }
+  td.num { font-size: 16px; }
+  /* Key rates in German-flag gold. */
+  td.is-key { color: #ffce00; font-weight: 700; }
+  thead .is-key { color: var(--color-text-soft); }
+  .is-empty { color: var(--color-slate); }
+  .national__group-start { padding-left: 22px; box-shadow: inset 1px 0 0 var(--color-steel); }
+  .national__groups .national__group-start { padding-left: 22px; }
+  th:last-child, td:last-child { padding-right: 18px; }
+
+  /* Tournament column stays in view while the numbers scroll (phone / tablet). */
+  .national__sticky {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-panel);
+    padding-left: 16px;
+    text-align: left;
+  }
+  @media (min-width: 600px) {
+    .national__name { min-width: 160px; max-width: 190px; }
+    .national__tournament { font-size: 14px; }
+  }
+  .national__name {
+    min-width: 128px;
+    max-width: 136px;
+    white-space: normal;
+    box-shadow: inset -1px 0 0 var(--color-steel);
+  }
+  .national__th-name { box-shadow: inset -1px 0 0 var(--color-steel); }
+  .national__tournament { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--color-text); }
+  .national__year { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--color-text-faint); font-variant-numeric: tabular-nums; }
+
+  .national__flag { display: inline-flex; flex: none; width: 18px; height: 12px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  .national__flag :global(svg) { width: 100%; height: 100%; display: block; }
+  .national__source { margin-top: 4px; }
+  .national__hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(14, 14, 14, 0.85);
+    box-shadow: 0 0 0 1px var(--color-steel);
+    color: var(--color-text-soft);
+    pointer-events: none;
+  }
+  .national__hint[hidden] { display: none; }
+
+  @media (min-width: 1024px) {
+    /* Photo column takes the table's height, so both blocks line up top and bottom. */
+    .national__grid { grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: stretch; }
+    .national__photo { display: flex; flex-direction: column; }
+    .national :global(.national__media) { flex: 1; aspect-ratio: auto; min-height: 375px; --radius: var(--radius-card); }
+    /* Maia whole, part of the coach on the left and a few teammates behind her. */
+    .national :global(.national__img) { object-position: 38% 50%; }
+    .national__source { grid-column: 2; }
+    .national__panel { border-radius: var(--radius-card); padding: 14px 0; }
+    th, td { padding: 16px 9px; }
+    .national__name { min-width: 168px; max-width: 200px; }
+    .national__tournament { font-size: 14px; }
+    .national__sticky { padding-left: 22px; }
+    th:last-child, td:last-child { padding-right: 22px; }
+  }
+</style>

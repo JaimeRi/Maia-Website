@@ -1,0 +1,185 @@
+{
+  "seo": {
+    "title": "Maia García Sacharow – Catcher, Softball Bundesliga",
+    "description": "[META DESCRIPTION]",
+    "ogImageAlt": "[OG IMAGE]"
+  },
+  "ui": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "footerNav": "Footer",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "close": "Close",
+    "playVideo": "Play video",
+    "enlargePhoto": "Enlarge photo"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "stats": "Stats",
+    "career": "Career",
+    "national": "National Team",
+    "highlights": "Highlights",
+    "coaches": "Coaches",
+    "media": "Media",
+    "contact": "Contact"
+  },
+  "hero": {
+    "imageLabel": "[HERO IMAGE, 16:9]",
+    "roles": "Catcher · Third base · Outfield",
+    "ctaVideo": "Watch skills video",
+    "ctaStats": "See stats",
+    "text": "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
+  },
+  "skills": {
+    "title": "Skills",
+    "videoLabel": "[POSTER IMAGE, 9:16]",
+    "videoTitle": "Skills video"
+  },
+  "about": {
+    "label": "About",
+    "text": "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 11th grade and live at the sports boarding school in Paderborn.",
+    "photoLabel": "[ABOUT PHOTO]"
+  },
+  "bundesliga": {
+    "title": "Bundesliga 2026",
+    "subtitle": "20 games in regular season",
+    "backgroundLabel": "[BACKGROUND IMAGE – player centred]",
+    "offense": "Offense",
+    "defense": "Defense",
+    "officialStats": "Official stats:",
+    "officialStatsLink": "baseball-softball.de › Softball Bundesliga Nord",
+    "chart": {
+      "title": "Bundesliga Nord (2026 Regular Season)",
+      "statPicker": "Stat",
+      "replay": "Replay",
+      "perGame": "{stat} per game",
+      "cumulative": "{stat} (cumulative)",
+      "seasonToDate": "{stat} (season to date)",
+      "thisGame": "This game",
+      "notPlayed": "Not played",
+      "tableCaption": "Bundesliga Nord (2026 Regular Season)",
+      "game": "Game",
+      "stats": {
+        "hits": "Hits",
+        "rbi": "RBI",
+        "runs": "Runs",
+        "atBats": "At bats",
+        "strikeouts": "Strikeouts",
+        "walks": "Walks",
+        "avg": "AVG",
+        "ops": "OPS"
+      }
+    }
+  },
+  "statLabels": {
+    "batsThrows": "Bats / Throws",
+    "popTime": "Pop time",
+    "throwingSpeed": "Throwing speed",
+    "dash60": "60-yard dash",
+    "height": "Height",
+    "weight": "Weight",
+    "birthGraduation": "Birth year / Graduation year",
+    "teams": "Teams",
+    "avg": "AVG",
+    "obp": "OBP",
+    "ops": "OPS",
+    "stolenBases": "Stolen bases",
+    "runs": "Runs",
+    "hits": "Hits",
+    "rbi": "RBI",
+    "homeRuns": "Home runs",
+    "doubles": "Doubles",
+    "triples": "Triples",
+    "slg": "SLG",
+    "fielding": "Fielding",
+    "passedBalls": "Passed balls",
+    "runnersCaught": "Runners caught stealing"
+  },
+  "career": {
+    "title": "Career",
+    "text": "Before joining the Untouchables, Maia played her first Bundesliga season with the Berlin Ravens in 2025. In Berlin she also played for the Ravens in the Verbandsliga, the Juniorenliga and the national club competition (Deutschlandpokal), and represented Berlin/Brandenburg at several Länderpokal tournaments. She started out with the Berlin Wizards baseball team in the Jugend and Junioren leagues. Since moving to Paderborn she has also played for the Wesseling Vermins junior team and represented North Rhine-Westphalia at the most recent U19 Länderpokal.",
+    "allStats": "All career stats:",
+    "allStatsLink": "German Baseball and Softball Federation"
+  },
+  "national": {
+    "title": "German National Team",
+    "photoLabel": "[PHOTO – national team uniform]",
+    "photoCredit": "Photo:",
+    "photographer": "© Patrick Mohr",
+    "colYear": "Year",
+    "colTournament": "Tournament",
+    "source": "Official WBSC Europe tournament statistics (national team)",
+    "sourceLink": "Maia's WBSC profile",
+    "host": "Host country",
+    "countries": {
+      "CZ": "Czech Republic",
+      "ES": "Spain",
+      "FR": "France"
+    }
+  },
+  "highlights": {
+    "title": "Game Highlights",
+    "showAll": "Show all highlights",
+    "showFewer": "Show fewer"
+  },
+  "coaches": {
+    "title": "Coaches",
+    "items": [
+      {
+        "photoLabel": "[COACH PHOTO 1]",
+        "quote": "[QUOTE – SPORT DIRECTOR ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "Sport Director, Sportinternat Paderborn"
+      },
+      {
+        "photoLabel": "[COACH PHOTO 2]",
+        "quote": "[QUOTE – NATIONAL TEAM U15/U18 COACH ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "Coach, German National Team U15/U18"
+      },
+      {
+        "photoLabel": "[COACH PHOTO 3]",
+        "quote": "[QUOTE – NATIONAL TEAM U22 COACH ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "Coach, German National Team U22"
+      }
+    ]
+  },
+  "mediaKit": {
+    "title": "Media Kit",
+    "downloadProfile": "Download player profile (PDF)",
+    "downloadPhotos": "Download photo pack",
+    "photoLabel": "[PHOTO {n}]"
+  },
+  "contact": {
+    "title": "Contact",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "consent": "I agree to the {privacy policy}",
+    "send": "Send",
+    "honeypot": "Leave this field empty",
+    "errorName": "Please enter your name.",
+    "errorEmail": "Please enter a valid email address.",
+    "errorMessage": "Please enter a message.",
+    "errorConsent": "Please agree to the privacy policy.",
+    "sending": "Sending…",
+    "success": "Thank you. Your message has been sent.",
+    "error": "Sorry, your message could not be sent. Please try again later."
+  },
+  "footer": {
+    "copyright": "© [YEAR] Maia García Sacharow",
+    "impressum": "Impressum",
+    "privacy": "Privacy Policy",
+    "instagram": "[INSTAGRAM]"
+  },
+  "legal": {
+    "impressumTitle": "Impressum",
+    "impressumText": "[IMPRESSUM TEXT]",
+    "privacyTitle": "Privacy Policy",
+    "privacyText": "[PRIVACY POLICY TEXT]"
+  }
+}

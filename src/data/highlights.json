@@ -1,0 +1,113 @@
+{
+  "_comment": "Game highlight videos. Fill ONE of youtube (video id), vimeo (video id) or mp4 (URL, e.g. /videos/game-1.mp4). poster = image file name in src/assets/ (16:9). Title and date replace the [PLACEHOLDERS].",
+  "items": [
+    {
+      "label": "[VIDEO 1]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 2]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 3]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 4]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 5]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 6]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 7]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 8]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 9]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 10]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 11]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    },
+    {
+      "label": "[VIDEO 12]",
+      "title": "[GAME TITLE]",
+      "date": "[DATE]",
+      "youtube": "",
+      "vimeo": "",
+      "mp4": "",
+      "poster": ""
+    }
+  ]
+}

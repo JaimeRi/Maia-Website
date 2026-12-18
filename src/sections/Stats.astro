@@ -1,0 +1,258 @@
+---
+import Media from '../components/Media.astro';
+import StatsChart from '../components/StatsChart.astro';
+import { t, type Lang } from '../lib/i18n';
+import stats from '../data/stats.json';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const label = (key: string) => d.statLabels[key as keyof typeof d.statLabels];
+const b = stats.bundesliga;
+---
+<section id="stats" class="band" aria-labelledby="stats-title">
+  <!-- Portrait photo, Maia stands about 26–58% across (centre ~42%), head ~18% and feet ~88% down.
+       It is placed so she stands in the empty middle column, with the cards left and right of her (desktop)
+       or below her (phone). Edges fade into the black band. -->
+  <div class="band__photo">
+    <Media
+      src={media.statsBackground.src}
+      alt={media.statsBackground.alt}
+      label={d.bundesliga.backgroundLabel}
+      ratio="2 / 3"
+      sizes="(min-width: 1100px) 640px, min(115vw, 560px)"
+      placeholderAlign="bottom"
+      class="band__media"
+    />
+  </div>
+
+  <div class="container band__inner">
+    <header class="band__head">
+      <h2 id="stats-title" class="band__title">{d.bundesliga.title}</h2>
+      <p class="band__subtitle">{d.bundesliga.subtitle}</p>
+    </header>
+
+    <div class="band__grid">
+      <div class="band__col band__col--offense">
+        <h3 class="band__group">{d.bundesliga.offense}</h3>
+        <dl class="cards-xl">
+          {b.offenseHighlights.map((s) => (
+            <div class="card card--xl">
+              <dt>{label(s.key)}</dt>
+              <dd class="display accent">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <dl class="cards-s">
+          {b.offense.map((s) => (
+            <div class="card card--s">
+              <dt>{label(s.key)}</dt>
+              <dd class="display">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="band__spacer" aria-hidden="true"></div>
+      <div class="band__col band__col--defense">
+        <h3 class="band__group band__group--right">{d.bundesliga.defense}</h3>
+        <dl class="cards-wide">
+          {b.defense.map((s) => (
+            <div class="card card--wide">
+              <dt>{label(s.key)}</dt>
+              <dd class="display">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+  <!-- Photo credit: same box as the photo (without the fade), so it always sits on the photo, right of Maia. -->
+  {media.statsBackground.src && media.statsBackground.credit && (
+    <div class="band__credit-frame">
+      <p class="band__credit">
+        {d.national.photoCredit} <a href={media.statsBackground.credit.url} target="_blank" rel="noopener">{media.statsBackground.credit.name}</a>
+      </p>
+    </div>
+  )}
+</section>
+
+<div class="container stats-after">
+  <p class="source-line">{d.bundesliga.officialStats} <a href={media.officialStatsUrl}>{d.bundesliga.officialStatsLink}</a></p>
+  <!-- Season chart: data in src/data/stats-chart.json, wording in src/i18n/*.json (bundesliga.chart). -->
+  <div class="stats-chart">
+    <StatsChart lang={Astro.props.lang} />
+  </div>
+  <p class="source-line">{d.bundesliga.officialStats} <a href={media.officialStatsUrl}>{d.bundesliga.officialStatsLink}</a></p>
+</div>
+
+<style>
+  .band {
+    --pw: min(115vw, 560px);   /* photo width on phone/tablet */
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+  }
+  .band__photo, .band__credit-frame {
+    position: absolute;
+    z-index: -1;
+    top: 96px;
+    left: 50%;
+    width: var(--pw);
+    aspect-ratio: 2 / 3;
+    transform: translateX(-42%); /* puts Maia (42% across the photo) in the centre */
+  }
+  .band__photo {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 12%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 12%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .band__photo :global(.band__media) { width: 100%; height: 100%; }
+  /* Credit layer: on phone/tablet it spans the band width over the photo; on desktop it matches the photo box. */
+  .band__credit-frame {
+    z-index: 1;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: calc(var(--pw) * 1.5);
+    aspect-ratio: auto;
+    transform: none;
+  }
+  /* Phone and tablet: top right of the photo, beside her helmet. */
+  .band__credit {
+    position: absolute;
+    right: var(--gutter);
+    top: 12%;
+    pointer-events: auto;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(14, 14, 14, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    color: var(--color-text-soft);
+    white-space: nowrap;
+  }
+  .band__credit a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .band__inner { padding: var(--pad-top) 0 var(--pad-bottom); }
+  .band__head { text-align: center; }
+  .band__title {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .band__subtitle { margin-top: 6px; font-size: 16px; font-weight: 500; color: var(--color-text-soft); }
+
+  /* Phone: ~340px of clear space so the player in the middle of the photo stays visible. */
+  .band__grid { display: grid; gap: 32px; }
+  /* Clear space where the photo shows her from head to about the knees. */
+  .band__spacer { height: calc(var(--pw) * 1.08 - 32px); margin-bottom: -32px; }
+  .band__grid > .band__col--offense { order: 1; }
+  .band__grid > .band__col--defense { order: 2; }
+  .band__grid > .band__spacer { order: 0; }
+
+  .band__group {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  dl { margin: 0; }
+  .card {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    background: rgba(14, 14, 14, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px var(--color-steel);
+  }
+  dd { margin: 0; line-height: 1; }
+  .cards-xl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card--xl { padding: 18px 16px; }
+  .card--xl dd { font-size: var(--text-stat-xl); font-size: 48px; font-weight: 700; letter-spacing: -1px; }
+  .card--xl dt { margin-top: 8px; font-size: 14px; font-weight: 600; }
+  .cards-s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .card--s { padding: 12px; border-radius: 16px; background: rgba(14, 14, 14, 0.76); }
+  .card--s dd { font-size: 26px; font-weight: 600; }
+  .card--s dt { margin-top: 6px; font-size: 12px; color: var(--color-text-muted); }
+  .cards-wide { display: flex; flex-direction: column; gap: 10px; }
+  .card--wide {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+  .card--wide dt { font-size: 15px; font-weight: 600; }
+  .card--wide dd { font-size: 48px; font-weight: 700; letter-spacing: -1px; }
+
+  @media (min-width: 768px) {
+    .band__title { font-size: 64px; }
+    .band__subtitle { font-size: 19px; }
+    .band__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .band__spacer { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 1100px) {
+    .band { min-height: 863px; }
+    /* Photo runs from below the title to the bottom of the band; her full height shows in the middle column. */
+    .band__photo, .band__credit-frame {
+      top: 140px;
+      bottom: 0;
+      left: 50%;
+      right: auto;
+      width: auto;
+      height: auto;
+      aspect-ratio: 2 / 3;
+      transform: translateX(-42%);
+    }
+    .band__photo {
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 14%, #000 97%, transparent 100%);
+      mask-image:
+        linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 14%, #000 97%, transparent 100%);
+    }
+    /* Desktop: bottom of the photo, right of her feet. */
+    .band__credit { top: auto; bottom: 20px; right: 8%; }
+    .band__inner { padding: 80px 0 96px; }
+    .band__head { margin-bottom: 48px; }
+    .band__title { font-size: var(--text-band-title); letter-spacing: -1.6px; }
+    .band__subtitle { margin-top: 10px; font-size: 21px; }
+    .band__grid { grid-template-columns: minmax(0, 400px) minmax(220px, 1fr) minmax(0, 400px); gap: 24px; align-items: start; }
+    .band__grid > * { order: 0 !important; }
+    .band__spacer { grid-column: auto; height: auto; margin: 0; }
+    .band__group { margin-bottom: 14px; font-size: 14px; }
+    .band__group--right { text-align: right; }
+    .card { border-radius: var(--radius-card); background: rgba(14, 14, 14, 0.8); }
+    .cards-xl { gap: 12px; }
+    .card--xl { padding: 22px 20px; }
+    .card--xl dd { font-size: var(--text-stat-xl); }
+    .card--xl dt { margin-top: 10px; }
+    .card--s { padding: 14px; border-radius: var(--radius-card-s); background: rgba(14, 14, 14, 0.74); }
+    .card--s dd { font-size: var(--text-stat-m); }
+    .cards-wide { gap: 12px; }
+    .card--wide { padding: 22px 24px; }
+    .card--wide dd { font-size: var(--text-stat-xl); }
+  }
+
+  .stats-after { padding: 20px 0 var(--pad-bottom); text-align: center; }
+  .stats-chart { margin: 40px 0 16px; }
+  @media (min-width: 1024px) {
+    .stats-chart { margin-top: 56px; }
+    .stats-chart > :global(.schart) { width: 70%; }
+  }
+</style>

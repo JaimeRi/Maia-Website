@@ -1,0 +1,56 @@
+/* Maia García Sacharow – design tokens (from the approved mockup, Dec 2026)
+   Dark, gallery-like look based on design/style-reference-DESIGN_iphone18.md,
+   with Jaime's chosen accent colours. */
+:root {
+  /* Surfaces */
+  --color-bg: #000000;            /* page background, hero, plain sections */
+  --color-chrome: #0e0e0e;        /* header (with 84% opacity + blur), footer */
+  --color-panel: #1d1d1f;         /* cards, table box, contact box */
+  --gradient-band: linear-gradient(#1d1d1f, #000000 288px); /* alternating sections: Skills, Career, Highlights, Media Kit */
+  --color-placeholder: #2a2a2d;   /* image / video placeholders */
+  --color-logo-placeholder: #3a3a3d;
+
+  /* Lines */
+  --color-keyline: #282828;       /* header bottom border */
+  --color-steel: #333336;         /* card outlines, table rules, footer top border */
+  --color-slate: #6e6e73;         /* input borders, outlined pills */
+
+  /* Text */
+  --color-text: #f5f5f7;          /* primary text on dark */
+  --color-text-soft: #d2d2d7;     /* long body copy (Career, quotes) */
+  --color-text-muted: #a1a1a6;    /* stat labels, form labels */
+  --color-text-faint: #86868b;    /* section eyebrows, captions, placeholders */
+
+  /* Brand accents (chosen by Jaime) */
+  --color-accent: #f92b40;        /* big stat numbers, quote marks, hero text rule */
+  --color-action: #0191a5;        /* filled buttons, checkbox accent */
+  --color-link: #2fb6c9;          /* text links on dark (lighter tint of action colour for legibility) */
+  --color-link-hover: #5fcbda;
+
+  /* Type */
+  --font-display: "Inter Tight", Inter, system-ui, sans-serif; /* headlines, stat numbers */
+  --font-text: Inter, system-ui, sans-serif;                   /* everything else */
+  --text-hero: 96px;       /* desktop hero name; 52px on phone */
+  --text-section: 56px;    /* section titles; 40px on phone */
+  --text-band-title: 80px; /* "Bundesliga 2026"; 44px on phone */
+  --text-stat-xl: 52px;    /* highlight stats; 48px on phone */
+  --text-stat-m: 28px;     /* small stat cards; 26px on phone */
+  --text-lead: 27px;       /* About paragraph; 21px on phone */
+  --text-body: 17px;
+  --text-small: 13px;
+  --text-micro: 12px;
+  --tracking-tight: -0.02em;
+
+  /* Shape */
+  --radius-card: 28px;     /* media frames, big cards (22–24px on phone) */
+  --radius-card-s: 18px;   /* small stat cards */
+  --radius-pill: 9999px;   /* buttons, inputs, language switcher */
+  --shadow-outline: 0 0 0 1px #333336; /* used instead of drop shadows */
+
+  /* Layout */
+  --container: 1200px;
+  --gutter-phone: 20px;
+  --section-pad-y: 88px 96px; /* desktop top / bottom; 48–56px on phone */
+  --header-h: 64px;           /* 56px on phone */
+  --tap-min: 44px;
+}

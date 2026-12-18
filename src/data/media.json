@@ -1,0 +1,137 @@
+{
+  "_comment": "Images and videos. Put image files in src/assets/ and write the file name in 'src' (e.g. \"hero.jpg\"); write a description in 'alt'. Empty src = grey placeholder. Logo/link URLs: empty url = no link yet.",
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Maia in catcher's gear kneeling behind home plate, smiling and giving a thumbs-up"
+  },
+  "about": {
+    "src": "about.jpg",
+    "alt": "Maia smiling in her German national team jersey, catcher's helmet pushed up, holding her glove"
+  },
+  "statsBackground": {
+    "src": "stats-bg.jpg",
+    "alt": "Maia in her catcher's gear standing on the field, looking over her shoulder",
+    "credit": {
+      "name": "© Adam Kazmierczak",
+      "url": "https://www.instagram.com/kazmierczak1983/"
+    }
+  },
+  "nationalTeam": {
+    "src": "national-team.jpg",
+    "alt": "Maia in her Germany jersey running past the first base coach with a high five, teammates applauding behind her"
+  },
+  "skillsVideo": {
+    "youtube": "K7AVGoI8BEA",
+    "vimeo": "",
+    "mp4": "",
+    "poster": "skills-poster.jpg",
+    "_note": "YouTube Short (vertical, 9:16): https://youtube.com/shorts/K7AVGoI8BEA. 'poster' = a 9:16 still in src/assets/.",
+    "posterAlt": "Maia in a batting stance at a tee"
+  },
+  "heroLogos": [
+    {
+      "name": "Untouchables Paderborn",
+      "label": "[LOGO UNTOUCHABLES]",
+      "src": "",
+      "url": "https://www.untouchables.eu/"
+    },
+    {
+      "name": "Sportinternat Paderborn",
+      "label": "[LOGO SPORTINTERNAT PADERBORN]",
+      "src": "",
+      "url": "https://www.sportinternat-pb.de/"
+    }
+  ],
+  "careerLogos": [
+    {
+      "name": "Untouchables",
+      "label": "[LOGO UNTOUCHABLES]",
+      "src": "",
+      "url": "https://www.untouchables.eu/"
+    },
+    {
+      "name": "Wesseling Vermins",
+      "label": "[LOGO WESSELING VERMINS]",
+      "src": "",
+      "url": ""
+    },
+    {
+      "name": "Berlin Ravens",
+      "label": "[LOGO BERLIN RAVENS]",
+      "src": "",
+      "url": ""
+    },
+    {
+      "name": "Berlin Wizards",
+      "label": "[LOGO BERLIN WIZARDS]",
+      "src": "",
+      "url": ""
+    },
+    {
+      "name": "BSV NRW",
+      "label": "[LOGO BSV NRW]",
+      "src": "",
+      "url": ""
+    },
+    {
+      "name": "BSV Berlin/Brandenburg",
+      "label": "[LOGO BSV BERLIN/BRANDENBURG]",
+      "src": "",
+      "url": ""
+    }
+  ],
+  "coaches": [
+    {
+      "src": ""
+    },
+    {
+      "src": ""
+    },
+    {
+      "src": ""
+    }
+  ],
+  "gallery": [
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    },
+    {
+      "src": "",
+      "alt": "[ALT TEXT]"
+    }
+  ],
+  "downloads": {
+    "profile": "/downloads/maia-garcia-sacharow-profile.pdf",
+    "photos": "/downloads/maia-garcia-sacharow-photos.zip"
+  },
+  "instagram": "",
+  "officialStatsUrl": "https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/statistiken-softball-bundesliga-nord/",
+  "careerStatsUrl": "https://www.baseball-softball.de/spielbetrieb/statistik-person/?bsm_category=offense&bsm_person=84996",
+  "photographerUrl": "https://www.instagram.com/bypatrickmohr/",
+  "nationalStatsUrl": "https://www.wbsceurope.org/en/events/2026-u22-womens-eurosoftball/teams/42181/players/773673"
+}

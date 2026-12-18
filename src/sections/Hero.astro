@@ -1,0 +1,172 @@
+---
+import Media from '../components/Media.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { t, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<!--
+  The hero photo has the player in the middle (about 38–63% across, 20–78% down).
+  Desktop: text sits left and right of her, the overlay only darkens the sides and the bottom edge.
+  Phone/tablet: the photo sits on top (player fully visible), text follows below it.
+-->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero__visual">
+    <Media
+      src={media.hero.src}
+      alt={media.hero.alt}
+      label={d.hero.imageLabel}
+      priority
+      sizes="(min-width: 1024px) 100vw, 200vw"
+      placeholderAlign="top"
+      class="hero__media"
+      imgClass="hero__img"
+    />
+    <div class="hero__overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__content">
+    <div class="hero__left">
+      <h1 id="hero-title" class="hero__name">Maia<br />García Sacharow</h1>
+      <p class="hero__roles">{d.hero.roles}</p>
+      <p class="hero__text hero__text--phone">{d.hero.text}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary hero__cta-video" href="#skills" data-play-video="skills"><Icon name="play" size={14} />{d.hero.ctaVideo}</a>
+        <a class="btn btn--outline" href="#stats">{d.hero.ctaStats}</a>
+      </div>
+      <div class="hero__logos">
+        {media.heroLogos.map((logo) => (
+          <Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} class="hero__logo" />
+        ))}
+      </div>
+    </div>
+    <p class="hero__text hero__text--desktop">{d.hero.text}</p>
+  </div>
+</section>
+
+<style>
+  /* ---------- Phone & tablet: photo on top, text below ---------- */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--header-h));
+    background: #000;
+    overflow: hidden;
+  }
+  .hero__visual {
+    position: relative;
+    height: clamp(380px, 60svh, 640px);
+    flex: none;
+  }
+  .hero :global(.hero__media) { position: absolute; inset: 0; }
+  .hero :global(.hero__img) { object-position: 50% 45%; transform-origin: 50% 45%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.hero__img) { animation: hero-zoom 20s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  /* Light top shade under the header, clear middle, fade to page black at the bottom (below her knees). */
+  .hero__overlay {
+    position: absolute;
+    inset: 0 0 -1px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 76%, #000 100%);
+  }
+
+  .hero__content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: min(var(--container), 100% - 2 * var(--gutter));
+    margin: -24px auto 0;
+    padding-bottom: 28px;
+  }
+  .hero__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, calc(13.2vw - 5.5px), 52px); /* 52px where it fits; keeps the name on 2 lines on narrow phones */
+    line-height: 1;
+    letter-spacing: -0.027em;
+    color: var(--color-text);
+  }
+  .hero__roles { margin-top: 14px; font-size: 17px; font-weight: 500; }
+  .hero__text {
+    padding-left: 14px;
+    border-left: 2px solid var(--color-accent);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .hero__text--phone { margin-top: 16px; }
+  .hero__text--desktop { display: none; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .hero__cta-video { flex: 1 1 auto; }
+  .hero__logos { display: flex; gap: 10px; margin-top: 22px; }
+  .hero :global(.hero__logo) { width: 112px; height: 44px; font-size: 9px; }
+
+  @media (min-width: 768px) {
+    .hero__visual { height: clamp(420px, 62svh, 720px); }
+    .hero__name { font-size: 72px; }
+    .hero__cta-video { flex: none; }
+    .hero__text--phone { max-width: 520px; }
+  }
+
+  /* ---------- Desktop: full-bleed photo, text left and right of the player ---------- */
+  @media (min-width: 1024px) {
+    .hero { display: block; height: clamp(780px, 48vw, 1100px); min-height: 0; } /* taller on wide screens so her knees aren't cropped */
+    .hero__visual { position: absolute; inset: 0; height: auto; }
+    .hero :global(.hero__img) { object-position: 50% 40%; transform-origin: 50% 40%; }
+    /* Dark on both sides where the text is, clear in the middle where she kneels, fade to black at the bottom. */
+    .hero__overlay {
+      background:
+        linear-gradient(90deg,
+          rgba(0, 0, 0, 0.86) 0%,
+          rgba(0, 0, 0, 0.74) 24%,
+          rgba(0, 0, 0, 0.3) 36%,
+          rgba(0, 0, 0, 0) 42%,
+          rgba(0, 0, 0, 0) 60%,
+          rgba(0, 0, 0, 0.35) 67%,
+          rgba(0, 0, 0, 0.78) 80%,
+          rgba(0, 0, 0, 0.86) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 80%, #000 100%);
+    }
+    .hero__content {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      margin: 0;
+      padding: 0 clamp(32px, 4vw, 96px) 44px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    /* The name block stays left of the player (~38% across). */
+    .hero__left { max-width: 33vw; }
+    .hero__name { font-size: clamp(40px, 4.3vw, 96px); letter-spacing: -0.025em; }
+    .hero__roles { margin-top: 20px; font-size: 19px; letter-spacing: 0.2px; }
+    .hero__text--phone { display: none; }
+    .hero__text--desktop {
+      display: block;
+      flex: 0 1 auto;
+      max-width: min(340px, 27vw);
+      margin-bottom: 8px;
+      padding-left: 20px;
+      font-size: 19px;
+      line-height: 1.42;
+    }
+    .hero__actions { gap: 12px; margin-top: 28px; }
+    .hero__logos { gap: 16px; margin-top: 40px; }
+    .hero :global(.hero__logo) { width: 132px; height: 52px; font-size: 10px; }
+  }
+  @media (min-width: 1440px) {
+    .hero__roles { font-size: 21px; }
+  }
+</style>

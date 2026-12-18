@@ -1,0 +1,185 @@
+{
+  "seo": {
+    "title": "[DE TRANSLATION] Maia García Sacharow – Catcher, Softball Bundesliga",
+    "description": "[META DESCRIPTION]",
+    "ogImageAlt": "[OG IMAGE]"
+  },
+  "ui": {
+    "skipToContent": "[DE TRANSLATION] Skip to content",
+    "mainNav": "[DE TRANSLATION] Main",
+    "footerNav": "[DE TRANSLATION] Footer",
+    "language": "[DE TRANSLATION] Language",
+    "openMenu": "[DE TRANSLATION] Open menu",
+    "closeMenu": "[DE TRANSLATION] Close menu",
+    "close": "[DE TRANSLATION] Close",
+    "playVideo": "[DE TRANSLATION] Play video",
+    "enlargePhoto": "[DE TRANSLATION] Enlarge photo"
+  },
+  "nav": {
+    "about": "[DE TRANSLATION] About",
+    "skills": "[DE TRANSLATION] Skills",
+    "stats": "[DE TRANSLATION] Stats",
+    "career": "[DE TRANSLATION] Career",
+    "national": "[DE TRANSLATION] National Team",
+    "highlights": "[DE TRANSLATION] Highlights",
+    "coaches": "[DE TRANSLATION] Coaches",
+    "media": "[DE TRANSLATION] Media",
+    "contact": "[DE TRANSLATION] Contact"
+  },
+  "hero": {
+    "imageLabel": "[HERO IMAGE, 16:9]",
+    "roles": "[DE TRANSLATION] Catcher · Third base · Outfield",
+    "ctaVideo": "[DE TRANSLATION] Watch skills video",
+    "ctaStats": "[DE TRANSLATION] See stats",
+    "text": "[DE TRANSLATION] Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
+  },
+  "skills": {
+    "title": "[DE TRANSLATION] Skills",
+    "videoLabel": "[POSTER IMAGE, 9:16]",
+    "videoTitle": "[DE TRANSLATION] Skills video"
+  },
+  "about": {
+    "label": "[DE TRANSLATION] About",
+    "text": "[DE TRANSLATION] Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 11th grade and live at the sports boarding school in Paderborn.",
+    "photoLabel": "[ABOUT PHOTO]"
+  },
+  "bundesliga": {
+    "title": "Bundesliga 2026",
+    "subtitle": "[DE TRANSLATION] 20 games in regular season",
+    "backgroundLabel": "[BACKGROUND IMAGE – player centred]",
+    "offense": "[DE TRANSLATION] Offense",
+    "defense": "[DE TRANSLATION] Defense",
+    "officialStats": "[DE TRANSLATION] Official stats:",
+    "officialStatsLink": "baseball-softball.de › Softball Bundesliga Nord",
+    "chart": {
+      "title": "[DE TRANSLATION] Bundesliga Nord (2026 Regular Season)",
+      "statPicker": "[DE TRANSLATION] Stat",
+      "replay": "[DE TRANSLATION] Replay",
+      "perGame": "[DE TRANSLATION] {stat} per game",
+      "cumulative": "[DE TRANSLATION] {stat} (cumulative)",
+      "seasonToDate": "[DE TRANSLATION] {stat} (season to date)",
+      "thisGame": "[DE TRANSLATION] This game",
+      "notPlayed": "[DE TRANSLATION] Not played",
+      "tableCaption": "[DE TRANSLATION] Bundesliga Nord (2026 Regular Season)",
+      "game": "[DE TRANSLATION] Game",
+      "stats": {
+        "hits": "[DE TRANSLATION] Hits",
+        "rbi": "RBI",
+        "runs": "[DE TRANSLATION] Runs",
+        "atBats": "[DE TRANSLATION] At bats",
+        "strikeouts": "[DE TRANSLATION] Strikeouts",
+        "walks": "[DE TRANSLATION] Walks",
+        "avg": "AVG",
+        "ops": "OPS"
+      }
+    }
+  },
+  "statLabels": {
+    "batsThrows": "[DE TRANSLATION] Bats / Throws",
+    "popTime": "[DE TRANSLATION] Pop time",
+    "throwingSpeed": "[DE TRANSLATION] Throwing speed",
+    "dash60": "[DE TRANSLATION] 60-yard dash",
+    "height": "[DE TRANSLATION] Height",
+    "weight": "[DE TRANSLATION] Weight",
+    "birthGraduation": "[DE TRANSLATION] Birth year / Graduation year",
+    "teams": "[DE TRANSLATION] Teams",
+    "avg": "AVG",
+    "obp": "OBP",
+    "ops": "OPS",
+    "stolenBases": "[DE TRANSLATION] Stolen bases",
+    "runs": "[DE TRANSLATION] Runs",
+    "hits": "[DE TRANSLATION] Hits",
+    "rbi": "RBI",
+    "homeRuns": "[DE TRANSLATION] Home runs",
+    "doubles": "[DE TRANSLATION] Doubles",
+    "triples": "[DE TRANSLATION] Triples",
+    "slg": "SLG",
+    "fielding": "[DE TRANSLATION] Fielding",
+    "passedBalls": "[DE TRANSLATION] Passed balls",
+    "runnersCaught": "[DE TRANSLATION] Runners caught stealing"
+  },
+  "career": {
+    "title": "[DE TRANSLATION] Career",
+    "text": "[DE TRANSLATION] Before joining the Untouchables, Maia played her first Bundesliga season with the Berlin Ravens in 2025. In Berlin she also played for the Ravens in the Verbandsliga, the Juniorenliga and the national club competition (Deutschlandpokal), and represented Berlin/Brandenburg at several Länderpokal tournaments. She started out with the Berlin Wizards baseball team in the Jugend and Junioren leagues. Since moving to Paderborn she has also played for the Wesseling Vermins junior team and represented North Rhine-Westphalia at the most recent U19 Länderpokal.",
+    "allStats": "[DE TRANSLATION] All career stats:",
+    "allStatsLink": "[DE TRANSLATION] German Baseball and Softball Federation"
+  },
+  "national": {
+    "title": "[DE TRANSLATION] German National Team",
+    "photoLabel": "[PHOTO – national team uniform]",
+    "photoCredit": "[DE TRANSLATION] Photo:",
+    "photographer": "© Patrick Mohr",
+    "colYear": "[DE TRANSLATION] Year",
+    "colTournament": "[DE TRANSLATION] Tournament",
+    "source": "[DE TRANSLATION] Official WBSC Europe tournament statistics (national team)",
+    "sourceLink": "[DE TRANSLATION] Maia's WBSC profile",
+    "host": "[DE TRANSLATION] Host country",
+    "countries": {
+      "CZ": "[DE TRANSLATION] Czech Republic",
+      "ES": "[DE TRANSLATION] Spain",
+      "FR": "[DE TRANSLATION] France"
+    }
+  },
+  "highlights": {
+    "title": "[DE TRANSLATION] Game Highlights",
+    "showAll": "[DE TRANSLATION] Show all highlights",
+    "showFewer": "[DE TRANSLATION] Show fewer"
+  },
+  "coaches": {
+    "title": "[DE TRANSLATION] Coaches",
+    "items": [
+      {
+        "photoLabel": "[COACH PHOTO 1]",
+        "quote": "[QUOTE – SPORT DIRECTOR ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "[DE TRANSLATION] Sport Director, Sportinternat Paderborn"
+      },
+      {
+        "photoLabel": "[COACH PHOTO 2]",
+        "quote": "[QUOTE – NATIONAL TEAM U15/U18 COACH ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "[DE TRANSLATION] Coach, German National Team U15/U18"
+      },
+      {
+        "photoLabel": "[COACH PHOTO 3]",
+        "quote": "[QUOTE – NATIONAL TEAM U22 COACH ABOUT MAIA]",
+        "name": "[NAME]",
+        "role": "[DE TRANSLATION] Coach, German National Team U22"
+      }
+    ]
+  },
+  "mediaKit": {
+    "title": "[DE TRANSLATION] Media Kit",
+    "downloadProfile": "[DE TRANSLATION] Download player profile (PDF)",
+    "downloadPhotos": "[DE TRANSLATION] Download photo pack",
+    "photoLabel": "[PHOTO {n}]"
+  },
+  "contact": {
+    "title": "[DE TRANSLATION] Contact",
+    "name": "[DE TRANSLATION] Name",
+    "email": "[DE TRANSLATION] Email",
+    "message": "[DE TRANSLATION] Message",
+    "consent": "[DE TRANSLATION] I agree to the {privacy policy}",
+    "send": "[DE TRANSLATION] Send",
+    "honeypot": "[DE TRANSLATION] Leave this field empty",
+    "errorName": "[DE TRANSLATION] Please enter your name.",
+    "errorEmail": "[DE TRANSLATION] Please enter a valid email address.",
+    "errorMessage": "[DE TRANSLATION] Please enter a message.",
+    "errorConsent": "[DE TRANSLATION] Please agree to the privacy policy.",
+    "sending": "[DE TRANSLATION] Sending…",
+    "success": "[DE TRANSLATION] Thank you. Your message has been sent.",
+    "error": "[DE TRANSLATION] Sorry, your message could not be sent. Please try again later."
+  },
+  "footer": {
+    "copyright": "© [YEAR] Maia García Sacharow",
+    "impressum": "Impressum",
+    "privacy": "[DE TRANSLATION] Privacy Policy",
+    "instagram": "[INSTAGRAM]"
+  },
+  "legal": {
+    "impressumTitle": "Impressum",
+    "impressumText": "[IMPRESSUM TEXT]",
+    "privacyTitle": "[DE TRANSLATION] Privacy Policy",
+    "privacyText": "[PRIVACY POLICY TEXT]"
+  }
+}

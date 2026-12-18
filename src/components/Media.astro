@@ -1,0 +1,78 @@
+---
+/**
+ * One image slot. If `src` (a file name in src/assets/) is empty, a grey placeholder with `label` is shown.
+ * The slot's aspect ratio and radius come from CSS (`ratio` / `radius` props or the parent's class),
+ * so swapping a placeholder for a real photo never shifts the layout.
+ */
+import { Picture, Image } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+import { findAsset } from '../lib/assets';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  label: string;
+  ratio?: string;           // e.g. "16 / 9"; omit to size from CSS
+  radius?: string;          // e.g. "var(--radius-card)"
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;       // hero only: eager + fetchpriority=high
+  fit?: 'cover' | 'contain';
+  placeholderAlign?: 'center' | 'bottom' | 'bottom-left' | 'top';
+  class?: string;
+  imgClass?: string;
+}
+const {
+  src, alt = '[ALT TEXT]', label, ratio, radius, sizes = '100vw', widths,
+  priority = false, fit = 'cover', placeholderAlign = 'center', class: cls, imgClass,
+} = Astro.props;
+
+const image = findAsset(src);
+const style = [ratio && `--ratio:${ratio}`, radius && `--radius:${radius}`].filter(Boolean).join(';');
+const defaultWidths = image
+  ? [...new Set([480, 800, 1200, 1600, 2400].filter((w) => w < image.width).concat(image.width))]
+  : undefined;
+const loading = priority ? 'eager' : 'lazy';
+---
+<div class:list={['media', `media--${fit}`, !image && 'media--empty', cls]} style={style || undefined}>
+  {image ? (
+    image.format === 'svg' ? (
+      <Image src={image} alt={alt} loading={loading} class:list={['media__img', imgClass]} />
+    ) : (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={widths ?? (defaultWidths?.length ? defaultWidths : undefined)}
+        sizes={sizes}
+        loading={loading}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+        class:list={['media__img', imgClass]}
+      />
+    )
+  ) : (
+    <Placeholder label={label} align={placeholderAlign} />
+  )}
+  <slot />
+</div>
+
+<style>
+  .media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio, auto);
+    border-radius: var(--radius, 0);
+    background: var(--color-placeholder);
+  }
+  .media :global(picture) { display: contents; }
+  .media :global(.media__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media--contain { background: transparent; }
+  .media--contain :global(.media__img) { object-fit: contain; }
+</style>

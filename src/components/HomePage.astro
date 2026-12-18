@@ -1,0 +1,30 @@
+---
+/** The whole one-page site for one language. Section order follows the desktop mockup on all screen sizes. */
+import Layout from '../layouts/Layout.astro';
+import Hero from '../sections/Hero.astro';
+import Skills from '../sections/Skills.astro';
+import About from '../sections/About.astro';
+import Stats from '../sections/Stats.astro';
+import Career from '../sections/Career.astro';
+import NationalTeam from '../sections/NationalTeam.astro';
+import Highlights from '../sections/Highlights.astro';
+import Coaches from '../sections/Coaches.astro';
+import MediaKit from '../sections/MediaKit.astro';
+import Contact from '../sections/Contact.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Layout lang={lang}>
+  <Hero lang={lang} />
+  <Skills lang={lang} />
+  <About lang={lang} />
+  <Stats lang={lang} />
+  <Career lang={lang} />
+  <NationalTeam lang={lang} />
+  <Highlights lang={lang} />
+  <Coaches lang={lang} />
+  <MediaKit lang={lang} />
+  <Contact lang={lang} />
+</Layout>

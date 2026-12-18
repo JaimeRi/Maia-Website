@@ -1,0 +1,49 @@
+---
+import { t, pagePath, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__name">Maia García Sacharow</p>
+      <p class="site-footer__copy">{d.footer.copyright}</p>
+    </div>
+    <nav aria-label={d.ui.footerNav}>
+      <ul>
+        <li><a href={pagePath(lang, 'impressum')}>{d.footer.impressum}</a></li>
+        <li><a href={pagePath(lang, 'privacy')}>{d.footer.privacy}</a></li>
+        <li>
+          {media.instagram ? (
+            <a class="pill" href={media.instagram} rel="me noopener">{d.footer.instagram}</a>
+          ) : (
+            <span class="pill">{d.footer.instagram}</span>
+          )}
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--color-steel); background: var(--color-chrome); }
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px 0 40px;
+    font-size: 13px;
+  }
+  .site-footer__name { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .site-footer__copy { margin-top: 6px; font-size: 12px; color: var(--color-text-faint); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
+  a, .pill { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.8); }
+  a:hover { color: #fff; }
+  .pill { padding: 0 16px; border-radius: var(--radius-pill); box-shadow: 0 0 0 1px var(--color-slate); }
+  @media (min-width: 768px) {
+    .site-footer__inner { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; }
+  }
+</style>

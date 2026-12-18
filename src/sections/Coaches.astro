@@ -1,0 +1,81 @@
+---
+import Media from '../components/Media.astro';
+import { t, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<section id="coaches" class="section coaches" aria-labelledby="coaches-title">
+  <div class="container">
+    <h2 id="coaches-title" class="section-title">{d.coaches.title}</h2>
+    <div class="coaches__grid">
+      {d.coaches.items.map((c, i) => (
+        <figure class="coach">
+          <Media src={media.coaches[i]?.src} alt={c.name} label={c.photoLabel} sizes="96px" widths={[96, 192]} class="coach__photo" />
+          <blockquote class="coach__quote">
+            <span class="coach__mark" aria-hidden="true">“</span>
+            <p>{c.quote}</p>
+          </blockquote>
+          <figcaption>
+            <span class="coach__name">{c.name}</span>
+            <span class="coach__role">{c.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .coaches__grid { display: grid; gap: 14px; }
+  .coach {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 22px;
+    background: var(--color-panel);
+  }
+  .coaches :global(.coach__photo) {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-logo-placeholder);
+  }
+  .coaches :global(.coach__photo [data-placeholder]) {
+    background: var(--color-logo-placeholder);
+    color: #c7c7cc;
+    font-size: 9px;
+    padding: 6px;
+    letter-spacing: 0;
+  }
+  .coach__quote {
+    flex-grow: 1;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-soft);
+  }
+  .coach__mark {
+    display: block;
+    height: 24px;
+    margin-bottom: 6px;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+  figcaption { padding-top: 18px; border-top: 1px solid var(--color-steel); }
+  .coach__name { display: block; font-size: 17px; font-weight: 600; }
+  .coach__role { display: block; margin-top: 2px; font-size: 13px; color: var(--color-text-muted); }
+
+  @media (min-width: 900px) {
+    .coaches__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .coach { gap: 22px; padding: 32px; border-radius: var(--radius-card); }
+    .coaches :global(.coach__photo) { width: 96px; height: 96px; }
+    .coaches :global(.coach__photo [data-placeholder]) { font-size: 10px; }
+    .coach__quote { font-size: 21px; }
+    .coach__mark { height: 28px; font-size: 56px; margin-bottom: 8px; }
+  }
+</style>

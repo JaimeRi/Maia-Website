@@ -1,0 +1,45 @@
+---
+import Logo from '../components/Logo.astro';
+import { t, type Lang } from '../lib/i18n';
+import media from '../data/media.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<section id="career" class="section section--band career" aria-labelledby="career-title">
+  <div class="container">
+    <div class="career__grid">
+      <h2 id="career-title" class="section-title">{d.career.title}</h2>
+      <div>
+        <p class="career__text">{d.career.text}</p>
+        <p class="source-line career__source">{d.career.allStats} <a href={media.careerStatsUrl}>{d.career.allStatsLink}</a></p>
+      </div>
+    </div>
+    <ul class="career__logos">
+      {media.careerLogos.map((logo) => (
+        <li><Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} class="career__logo" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .career__text { font-size: 17px; line-height: 1.58; color: var(--color-text-soft); }
+  .career__source { margin-top: 20px; }
+  .career__logos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .career :global(.career__logo) { height: 64px; border-radius: 14px; font-size: 9px; padding: 0 6px; }
+  @media (min-width: 1024px) {
+    .career__grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; }
+    .career__grid .section-title { margin: 0; min-width: 0; }
+    .career__text { font-size: 19px; }
+    .career__logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+    .career :global(.career__logo) { height: 80px; border-radius: 16px; font-size: 11px; padding: 0 10px; }
+  }
+</style>

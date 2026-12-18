@@ -1,0 +1,194 @@
+---
+import { t, pagePath, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.contact;
+
+// Where the form posts. Set PUBLIC_CONTACT_ENDPOINT in .env (see .env.example), e.g. a Formspree URL.
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
+
+// "I agree to the {privacy policy}" → the part in braces becomes the link.
+const [before, linkText = '', after = ''] = c.consent.split(/[{}]/);
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <form
+      class="contact__form"
+      action={endpoint || undefined}
+      method="post"
+      novalidate
+      data-contact-form
+      data-endpoint={endpoint}
+      data-msg-sending={c.sending}
+      data-msg-success={c.success}
+      data-msg-error={c.error}
+    >
+      <h2 id="contact-title" class="contact__title">{c.title}</h2>
+
+      <div class="field">
+        <label for="cf-name">{c.name}</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" data-error={c.errorName} />
+        <p class="field__error" id="cf-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="cf-email">{c.email}</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-error" data-error={c.errorEmail} />
+        <p class="field__error" id="cf-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="cf-message">{c.message}</label>
+        <textarea id="cf-message" name="message" rows="4" required aria-describedby="cf-message-error" data-error={c.errorMessage}></textarea>
+        <p class="field__error" id="cf-message-error" hidden></p>
+      </div>
+
+      <!-- Honeypot: hidden from people, bots tend to fill it. Submissions with a value are dropped. -->
+      <div class="hp" aria-hidden="true">
+        <label for="cf-website">{c.honeypot}</label>
+        <input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field field--check">
+        <div class="check">
+          <input id="cf-consent" name="privacy_consent" type="checkbox" value="yes" required aria-describedby="cf-consent-error" data-error={c.errorConsent} />
+          <label for="cf-consent">{before}<a href={pagePath(lang, 'privacy')}>{linkText}</a>{after}</label>
+        </div>
+        <p class="field__error" id="cf-consent-error" hidden></p>
+      </div>
+
+      <button type="submit" class="btn btn--primary contact__send">{c.send}</button>
+      <p class="contact__status" role="status" aria-live="polite" data-contact-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact__form {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    border-radius: 22px;
+    background: var(--color-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .contact__title {
+    margin-bottom: 8px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13px; color: var(--color-text-muted); }
+  input[type='text'], input[type='email'], textarea {
+    width: 100%;
+    border: 1px solid var(--color-slate);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text);
+    font-size: 17px;
+    font-weight: 400;
+  }
+  input[type='text'], input[type='email'] { height: 48px; padding: 0 20px; border-radius: var(--radius-pill); }
+  textarea { min-height: 120px; padding: 14px 20px; border-radius: 20px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-link); outline-offset: 1px; border-color: transparent; }
+  [aria-invalid='true'] { border-color: #ff6b7a !important; }
+  .field__error { font-size: 13px; color: #ff8a96; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--color-action); }
+  .check label { font-size: 14px; color: var(--color-text-soft); }
+  .check a { text-decoration: underline; text-underline-offset: 3px; }
+  .contact__send { align-self: stretch; padding: 0 40px; font-size: 17px; }
+  .contact__send[disabled] { opacity: 0.6; cursor: progress; }
+  .contact__status { min-height: 1.4em; text-align: center; font-size: 15px; }
+  .contact__status.is-success { color: #6fd3a0; }
+  .contact__status.is-error { color: #ff8a96; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (min-width: 768px) {
+    .contact__form { padding: 40px; border-radius: var(--radius-card); }
+    .contact__title { font-size: 40px; }
+    input[type='text'], input[type='email'] { height: 44px; }
+    .contact__send { align-self: center; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+    const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    const validate = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const value = el.value.trim();
+      const ok =
+        el instanceof HTMLInputElement && el.type === 'checkbox'
+          ? el.checked
+          : el.type === 'email'
+            ? emailOk(value)
+            : value.length > 0;
+      const error = document.getElementById(`${el.id}-error`);
+      el.setAttribute('aria-invalid', String(!ok));
+      if (error) {
+        error.textContent = ok ? '' : el.dataset.error || '';
+        error.hidden = ok;
+      }
+      return ok;
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => {
+        if (el.getAttribute('aria-invalid') !== null) validate(el);
+      });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') validate(el);
+      });
+    });
+
+    const setStatus = (text: string, kind: '' | 'success' | 'error') => {
+      status.textContent = text;
+      status.className = `contact__status${kind ? ` is-${kind}` : ''}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const results = fields.map(validate);
+      const firstInvalid = fields[results.indexOf(false)];
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      const data = new FormData(form);
+      // Honeypot filled → pretend success, send nothing.
+      if (String(data.get('_gotcha') || '').length > 0) {
+        setStatus(form.dataset.msgSuccess || '', 'success');
+        form.reset();
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        console.warn('Contact form: PUBLIC_CONTACT_ENDPOINT is not set, nothing was sent.');
+        setStatus(form.dataset.msgError || '', 'error');
+        return;
+      }
+      submit.disabled = true;
+      setStatus(form.dataset.msgSending || '', '');
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        fields.forEach((el) => el.removeAttribute('aria-invalid'));
+        setStatus(form.dataset.msgSuccess || '', 'success');
+      } catch {
+        setStatus(form.dataset.msgError || '', 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>
