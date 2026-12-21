@@ -19,8 +19,8 @@ Rules from the client (Jaime):
 - Buttons: "Watch skills video" (→ #skills) · "See stats" (→ #stats)
 - Right-hand text: "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
 - Logos (links):
-  - [LOGO UNTOUCHABLES] → https://www.untouchables.eu/
-  - [LOGO SPORTINTERNAT PADERBORN] → https://www.sportinternat-pb.de/
+  - Untouchables → https://www.untouchables.eu/
+  - Sportinternat Paderborn → https://www.sportinternat-pb.de/
 
 ## 3. Skills
 Title: **Skills**
@@ -61,8 +61,8 @@ Label: About
 Title: **Career**
 - Text: "Before joining the Untouchables, Maia played her first Bundesliga season with the Berlin Ravens in 2025. In Berlin she also played for the Ravens in the Verbandsliga, the Juniorenliga and the national club competition (Deutschlandpokal), and represented Berlin/Brandenburg at several Länderpokal tournaments. She started out with the Berlin Wizards baseball team in the Jugend and Junioren leagues. Since moving to Paderborn she has also played for the Wesseling Vermins junior team and represented North Rhine-Westphalia at the most recent U19 Länderpokal."
 - Small line: "All career stats:" + link text "German Baseball and Softball Federation" → https://www.baseball-softball.de/spielbetrieb/statistik-person/?bsm_category=offense&bsm_person=84996
-- Logo row (each a link; URLs not supplied yet except Untouchables):
-  [LOGO UNTOUCHABLES] (https://www.untouchables.eu/) · [LOGO WESSELING VERMINS] [URL] · [LOGO BERLIN RAVENS] [URL] · [LOGO BERLIN WIZARDS] [URL] · [LOGO BSV NRW] [URL] · [LOGO BSV BERLIN/BRANDENBURG] [URL]
+- Logo row (each a link, opens in a new tab), in this order:
+  Wizards (https://www.berlin-wizards.de/) · Ravens (https://softball-ravens.de/) · BSV Berlin/Brandenburg (https://bsvbb.de/) · Untouchables (https://www.untouchables.eu/) · BSV NRW (https://www.bsvnrw.de/) · Vermins (https://www.vermins.de/)
 
 ## 7. German National Team (anchor #national)
 Title: **German National Team**
@@ -73,7 +73,19 @@ Title: **German National Team**
 
 ## 8. Game Highlights (anchor #highlights)
 Title: **Game Highlights**
-- 12 items: [VIDEO 1] … [VIDEO 12], each with [GAME TITLE] and [DATE]
+- 12 items (title – caption – video):
+  1. Caught Stealing – Europe Cup 2026 playing with the U22 German National Team against Italy – https://youtu.be/QJfwJ8hicT4
+  2. Caught Stealing (third base) – Bundesliga game 2026 against the Hamburg Knights – https://youtu.be/7K57qKWIvhY (clip 6303–6333 s)
+  3. Band – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/JWQkuhY8h0E
+  4. Sacrifice fly – Bundesliga game 2026 against Cologne Cardinals – https://youtu.be/MWa7dCJYwKo
+  5. Home run triple – Bundesliga game 2026 against the Wesseling Vermins – https://youtu.be/_SLxGxfh8m0 (clip 11489–11526 s)
+  6. Grand Slam – Bundesliga game 2026 against the Wesseling Vermins – https://youtu.be/_SLxGxfh8m0 (clip 16383–16421 s)
+  7. Double – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/tbDKqnbTl3c
+  8. Double 1 RBI – Europe Cup 2026 playing with the U22 German National Team against Italy – https://youtu.be/y62D9_U_rco
+  9. Triple 1 RBI – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/d0_bt0Kxo9E
+  10. Triple – Europe Cup 2025 playing with the U18 German National Team against Great Britain – https://youtu.be/V5oeBOoHq4M
+  11. Triple – Europe Cup 2024 playing with the U15 German National Team against Croatia – https://youtu.be/MOPAn_YVhtM
+  12. Inside-the-park home run – Europe Cup 2024 playing with the U15 German National Team against Croatia – https://youtu.be/nQW1eCBSZiE
 - Button: "Show all highlights" (UI label when expanded: "Show fewer")
 
 ## 9. Coaches (anchor #coaches) – replaces the former "My Story" section
@@ -85,7 +97,7 @@ Three cards, in this order:
 
 ## 10. Media Kit (anchor #media)
 Title: **Media Kit**
-- Gallery: [PHOTO 1] … [PHOTO 8] (competition photos, 4:3)
+- Gallery: 12 competition photos (4:3), each with its credit: 1–6 Photo: © Patrick Mohr · 7–8 Photo: © Adam Kazmierczak · 9–12 Photo: © Jaime García
 - Button: "Download player profile (PDF)" → [PLAYER PROFILE PDF]
 - Button: "Download photo pack" → [PHOTO PACK ZIP]
 

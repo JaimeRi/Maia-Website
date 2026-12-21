@@ -13,7 +13,9 @@
     "closeMenu": "[DE TRANSLATION] Close menu",
     "close": "[DE TRANSLATION] Close",
     "playVideo": "[DE TRANSLATION] Play video",
-    "enlargePhoto": "[DE TRANSLATION] Enlarge photo"
+    "enlargePhoto": "[DE TRANSLATION] Enlarge photo",
+    "previousPhoto": "[DE TRANSLATION] Previous photo",
+    "nextPhoto": "[DE TRANSLATION] Next photo"
   },
   "nav": {
     "about": "[DE TRANSLATION] About",
@@ -123,7 +125,57 @@
   "highlights": {
     "title": "[DE TRANSLATION] Game Highlights",
     "showAll": "[DE TRANSLATION] Show all highlights",
-    "showFewer": "[DE TRANSLATION] Show fewer"
+    "showFewer": "[DE TRANSLATION] Show fewer",
+    "items": {
+      "caughtStealing": {
+        "title": "[DE TRANSLATION] Caught Stealing",
+        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Italy"
+      },
+      "caughtStealingThird": {
+        "title": "[DE TRANSLATION] Caught Stealing (third base)",
+        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Hamburg Knights"
+      },
+      "band": {
+        "title": "[DE TRANSLATION] Band",
+        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "sacrificeFly": {
+        "title": "[DE TRANSLATION] Sacrifice fly",
+        "caption": "[DE TRANSLATION] Bundesliga game 2026 against Cologne Cardinals"
+      },
+      "homeRunTriple": {
+        "title": "[DE TRANSLATION] Home run triple",
+        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Wesseling Vermins"
+      },
+      "grandSlam": {
+        "title": "[DE TRANSLATION] Grand Slam",
+        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Wesseling Vermins"
+      },
+      "double": {
+        "title": "[DE TRANSLATION] Double",
+        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "doubleRbi": {
+        "title": "[DE TRANSLATION] Double 1 RBI",
+        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Italy"
+      },
+      "tripleRbi": {
+        "title": "[DE TRANSLATION] Triple 1 RBI",
+        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "tripleU18": {
+        "title": "[DE TRANSLATION] Triple",
+        "caption": "[DE TRANSLATION] Europe Cup 2025 playing with the U18 German National Team against Great Britain"
+      },
+      "tripleU15": {
+        "title": "[DE TRANSLATION] Triple",
+        "caption": "[DE TRANSLATION] Europe Cup 2024 playing with the U15 German National Team against Croatia"
+      },
+      "homeRunInside": {
+        "title": "[DE TRANSLATION] Inside-the-park home run",
+        "caption": "[DE TRANSLATION] Europe Cup 2024 playing with the U15 German National Team against Croatia"
+      }
+    }
   },
   "coaches": {
     "title": "[DE TRANSLATION] Coaches",

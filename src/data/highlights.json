@@ -1,113 +1,71 @@
 {
-  "_comment": "Game highlight videos. Fill ONE of youtube (video id), vimeo (video id) or mp4 (URL, e.g. /videos/game-1.mp4). poster = image file name in src/assets/ (16:9). Title and date replace the [PLACEHOLDERS].",
+  "_comment": "Game highlight videos, in page order. Fill ONE of youtube (video id or link), vimeo (video id) or mp4 (URL). start / end (seconds, YouTube only) play just one clip of a long video. poster = image in src/assets/ (16:9). Title and caption are in src/i18n/*.json under highlights.items, by id.",
   "items": [
     {
-      "label": "[VIDEO 1]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "caughtStealing",
+      "youtube": "QJfwJ8hicT4",
+      "poster": "highlights/caught-stealing-italy.jpg"
     },
     {
-      "label": "[VIDEO 2]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "caughtStealingThird",
+      "youtube": "7K57qKWIvhY",
+      "start": 6303,
+      "end": 6333,
+      "poster": "highlights/hamburg-knights-game.jpg"
     },
     {
-      "label": "[VIDEO 3]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "band",
+      "youtube": "JWQkuhY8h0E",
+      "poster": "highlights/band-ireland.jpg"
     },
     {
-      "label": "[VIDEO 4]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "sacrificeFly",
+      "youtube": "MWa7dCJYwKo",
+      "poster": "highlights/sacrifice-fly.jpg"
     },
     {
-      "label": "[VIDEO 5]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "homeRunTriple",
+      "youtube": "_SLxGxfh8m0",
+      "start": 11489,
+      "end": 11526,
+      "poster": "highlights/wesseling-vermins-game.jpg"
     },
     {
-      "label": "[VIDEO 6]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "grandSlam",
+      "youtube": "_SLxGxfh8m0",
+      "start": 16383,
+      "end": 16421,
+      "poster": "highlights/wesseling-vermins-game.jpg"
     },
     {
-      "label": "[VIDEO 7]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "double",
+      "youtube": "tbDKqnbTl3c",
+      "poster": "highlights/double-ireland.jpg"
     },
     {
-      "label": "[VIDEO 8]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "doubleRbi",
+      "youtube": "y62D9_U_rco",
+      "poster": "highlights/double-rbi-italy.jpg"
     },
     {
-      "label": "[VIDEO 9]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "tripleRbi",
+      "youtube": "d0_bt0Kxo9E",
+      "poster": "highlights/triple-rbi-ireland.jpg"
     },
     {
-      "label": "[VIDEO 10]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "tripleU18",
+      "youtube": "V5oeBOoHq4M",
+      "poster": "highlights/triple-great-britain.jpg"
     },
     {
-      "label": "[VIDEO 11]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "tripleU15",
+      "youtube": "MOPAn_YVhtM",
+      "poster": "highlights/triple-croatia.jpg"
     },
     {
-      "label": "[VIDEO 12]",
-      "title": "[GAME TITLE]",
-      "date": "[DATE]",
-      "youtube": "",
-      "vimeo": "",
-      "mp4": "",
-      "poster": ""
+      "id": "homeRunInside",
+      "youtube": "nQW1eCBSZiE",
+      "poster": "highlights/home-run-croatia.jpg"
     }
   ]
 }

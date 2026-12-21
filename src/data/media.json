@@ -32,52 +32,53 @@
     {
       "name": "Untouchables Paderborn",
       "label": "[LOGO UNTOUCHABLES]",
-      "src": "",
+      "src": "logos/untouchables.png",
       "url": "https://www.untouchables.eu/"
     },
     {
       "name": "Sportinternat Paderborn",
       "label": "[LOGO SPORTINTERNAT PADERBORN]",
-      "src": "",
+      "src": "logos/sportinternat-paderborn.png",
       "url": "https://www.sportinternat-pb.de/"
     }
   ],
   "careerLogos": [
     {
-      "name": "Untouchables",
-      "label": "[LOGO UNTOUCHABLES]",
-      "src": "",
-      "url": "https://www.untouchables.eu/"
-    },
-    {
-      "name": "Wesseling Vermins",
-      "label": "[LOGO WESSELING VERMINS]",
-      "src": "",
-      "url": ""
+      "name": "Berlin Wizards",
+      "label": "[LOGO BERLIN WIZARDS]",
+      "src": "logos/berlin-wizards.png",
+      "url": "https://www.berlin-wizards.de/",
+      "tile": "dark"
     },
     {
       "name": "Berlin Ravens",
       "label": "[LOGO BERLIN RAVENS]",
-      "src": "",
-      "url": ""
+      "src": "logos/berlin-ravens.png",
+      "url": "https://softball-ravens.de/"
     },
     {
-      "name": "Berlin Wizards",
-      "label": "[LOGO BERLIN WIZARDS]",
-      "src": "",
-      "url": ""
-    },
-    {
-      "name": "BSV NRW",
-      "label": "[LOGO BSV NRW]",
-      "src": "",
-      "url": ""
-    },
-    {
-      "name": "BSV Berlin/Brandenburg",
+      "name": "Baseball und Softball Verband Berlin/Brandenburg",
       "label": "[LOGO BSV BERLIN/BRANDENBURG]",
-      "src": "",
-      "url": ""
+      "src": "logos/bsv-berlin-brandenburg.png",
+      "url": "https://bsvbb.de/"
+    },
+    {
+      "name": "Untouchables",
+      "label": "[LOGO UNTOUCHABLES]",
+      "src": "logos/untouchables.png",
+      "url": "https://www.untouchables.eu/"
+    },
+    {
+      "name": "Baseball und Softball Verband NRW",
+      "label": "[LOGO BSV NRW]",
+      "src": "logos/bsv-nrw.png",
+      "url": "https://www.bsvnrw.de/"
+    },
+    {
+      "name": "Wesseling Vermins",
+      "label": "[LOGO WESSELING VERMINS]",
+      "src": "logos/wesseling-vermins.png",
+      "url": "https://www.vermins.de/"
     }
   ],
   "coaches": [
@@ -93,36 +94,64 @@
   ],
   "gallery": [
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-25_ger-aut-65.jpg",
+      "alt": "Silhouette of Maia in a batting helmet, holding her bat against a blue sky",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-25_ger-aut-63.jpg",
+      "alt": "Maia in her Germany jersey and catcher's gear, mask pushed up, hand in her glove",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-21_ger-bel-149.jpg",
+      "alt": "Maia hitting the ball for Germany, a teammate warming up beside a German flag",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-23_ger-esp-86.jpg",
+      "alt": "Maia swinging the bat in a white Germany jersey",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-22_ger-ire-116.jpg",
+      "alt": "Maia smiling on base in her Germany jersey, pointing with both hands",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/2026-07-22_ger-ita-122.jpg",
+      "alt": "Maia crouching in catcher's gear behind an Italian batter",
+      "credit": "patrick"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/druk-00373.jpg",
+      "alt": "Maia jumping with raised arms as her Untouchables teammates welcome her at home plate",
+      "credit": "adam"
     },
     {
-      "src": "",
-      "alt": "[ALT TEXT]"
+      "src": "gallery/druk-09242.jpg",
+      "alt": "Maia sliding into home plate in her Untouchables jersey",
+      "credit": "adam"
+    },
+    {
+      "src": "gallery/dsc_0438.jpg",
+      "alt": "Maia at bat in a yellow Germany jersey, waiting for the pitch",
+      "credit": "jaime"
+    },
+    {
+      "src": "gallery/img_5305.jpg",
+      "alt": "Maia in profile in catcher's gear, mask pushed up, with German flag colours on her cheek",
+      "credit": "jaime"
+    },
+    {
+      "src": "gallery/img_4728.jpg",
+      "alt": "Maia crouching in catcher's gear and catching the ball low in her glove",
+      "credit": "jaime"
+    },
+    {
+      "src": "gallery/img-20210821-wa0033.jpg",
+      "alt": "Maia as a young pitcher, leg raised in her wind-up",
+      "credit": "jaime"
     }
   ],
   "downloads": {
@@ -133,5 +162,19 @@
   "officialStatsUrl": "https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/statistiken-softball-bundesliga-nord/",
   "careerStatsUrl": "https://www.baseball-softball.de/spielbetrieb/statistik-person/?bsm_category=offense&bsm_person=84996",
   "photographerUrl": "https://www.instagram.com/bypatrickmohr/",
-  "nationalStatsUrl": "https://www.wbsceurope.org/en/events/2026-u22-womens-eurosoftball/teams/42181/players/773673"
+  "nationalStatsUrl": "https://www.wbsceurope.org/en/events/2026-u22-womens-eurosoftball/teams/42181/players/773673",
+  "photographers": {
+    "patrick": {
+      "name": "© Patrick Mohr",
+      "url": "https://www.instagram.com/bypatrickmohr/"
+    },
+    "adam": {
+      "name": "© Adam Kazmierczak",
+      "url": "https://www.instagram.com/kazmierczak1983/"
+    },
+    "jaime": {
+      "name": "© Jaime García",
+      "url": ""
+    }
+  }
 }

@@ -13,7 +13,9 @@
     "closeMenu": "Close menu",
     "close": "Close",
     "playVideo": "Play video",
-    "enlargePhoto": "Enlarge photo"
+    "enlargePhoto": "Enlarge photo",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "nav": {
     "about": "About",
@@ -123,7 +125,57 @@
   "highlights": {
     "title": "Game Highlights",
     "showAll": "Show all highlights",
-    "showFewer": "Show fewer"
+    "showFewer": "Show fewer",
+    "items": {
+      "caughtStealing": {
+        "title": "Caught Stealing",
+        "caption": "Europe Cup 2026 playing with the U22 German National Team against Italy"
+      },
+      "caughtStealingThird": {
+        "title": "Caught Stealing (third base)",
+        "caption": "Bundesliga game 2026 against the Hamburg Knights"
+      },
+      "band": {
+        "title": "Band",
+        "caption": "Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "sacrificeFly": {
+        "title": "Sacrifice fly",
+        "caption": "Bundesliga game 2026 against Cologne Cardinals"
+      },
+      "homeRunTriple": {
+        "title": "Home run triple",
+        "caption": "Bundesliga game 2026 against the Wesseling Vermins"
+      },
+      "grandSlam": {
+        "title": "Grand Slam",
+        "caption": "Bundesliga game 2026 against the Wesseling Vermins"
+      },
+      "double": {
+        "title": "Double",
+        "caption": "Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "doubleRbi": {
+        "title": "Double 1 RBI",
+        "caption": "Europe Cup 2026 playing with the U22 German National Team against Italy"
+      },
+      "tripleRbi": {
+        "title": "Triple 1 RBI",
+        "caption": "Europe Cup 2026 playing with the U22 German National Team against Ireland"
+      },
+      "tripleU18": {
+        "title": "Triple",
+        "caption": "Europe Cup 2025 playing with the U18 German National Team against Great Britain"
+      },
+      "tripleU15": {
+        "title": "Triple",
+        "caption": "Europe Cup 2024 playing with the U15 German National Team against Croatia"
+      },
+      "homeRunInside": {
+        "title": "Inside-the-park home run",
+        "caption": "Europe Cup 2024 playing with the U15 German National Team against Croatia"
+      }
+    }
   },
   "coaches": {
     "title": "Coaches",

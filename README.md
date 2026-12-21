@@ -35,7 +35,7 @@ Copy `.env.example` to `.env` and fill them in, or set them in your host's build
 src/
   i18n/en.json, de.json, es.json   all text, one file per language (same keys)
   data/stats.json                  stats: skills cards, Bundesliga offense/defense
-  data/highlights.json             the 12 game highlight videos (title, date, video id/URL, poster)
+  data/highlights.json             the 12 game highlight videos (video id/URL, clip start/end, poster); titles + captions in i18n → highlights.items
   data/media.json                  images, logos + their links, skills video, downloads, Instagram, external links
   assets/                          put image files here (jpg/png/webp/avif/svg)
   sections/                        one component per page section (Hero, Skills, About, Stats, …)
@@ -60,9 +60,10 @@ Anything still in `[BRACKETS]` is a placeholder and shows as a grey box or brack
   `"hero": { "src": "hero.jpg" }`. Astro makes AVIF/WebP versions and sizes automatically. A wrong file name stops the build with a clear error.
   Suggested names and sizes are in `assets/ASSETS.md`.
 - **Alt text**: write a short description in the `alt` next to each `src` in `media.json` (currently `[ALT TEXT]`). Coach photos use the coach's name.
-- **Logos**: set `src` (SVG preferred) and `url` per logo in `media.json` → `heroLogos` / `careerLogos`. Logos without a `url` are shown but not linked.
+- **Logos**: set `src` (SVG preferred) and `url` per logo in `media.json` → `heroLogos` / `careerLogos`. Logos without a `url` are shown but not linked. Career logos sit on a white tile; `"tile": "dark"` gives a black one.
 - **Videos** (skills video in `media.json` → `skillsVideo`, highlights in `highlights.json`): fill **one** of
   `youtube` (video id or full YouTube link, played via youtube-nocookie.com), `vimeo` (video id, played with Do-Not-Track) or `mp4` (URL, e.g. `/videos/skills.mp4` placed in `public/videos/`).
+  For one clip of a long YouTube video, add `start` and `end` in seconds (highlights).
   Set `poster` to an image in `src/assets/` (16:9; 9:16 for the skills video, which is a vertical YouTube Short). Nothing loads from YouTube/Vimeo until the visitor presses play.
 - **Stats chart** (Bundesliga section): interactive chart drawn by `src/components/StatsChart.astro`, no library. Data in `src/data/stats-chart.json`: one entry per game in `games` and one value per game in each stat's `values` (`null` = not played). Season totals are added up by the chart. To add a game, append it to `games` and its value to every stat. Wording (stat names, "per game", "Replay" …) is in `src/i18n/*.json` under `bundesliga.chart`.
 - **Downloads**: replace the two files in `public/downloads/` (keep the names, or change the paths in `media.json` → `downloads`).
@@ -91,5 +92,5 @@ To add a new language (e.g. French):
 - Header: menu collapses into a hamburger below 1024px (Esc closes, focus is trapped, `aria-expanded` set). The language switcher keeps the section in view (e.g. `/de/#stats`).
 - Hero image zooms slowly once (20 s); disabled with `prefers-reduced-motion`.
 - Game highlights show 3 items; "Show all highlights" reveals all 12.
-- Media Kit photos open in a simple lightbox once real photos are set.
+- Media Kit photos: `gallery` in `src/data/media.json` (order = page order; `credit` is a key of `photographers` in the same file), files in `src/assets/gallery/`. Clicking one opens the large view (arrow keys, swipe, Esc).
 - Contact form: client-side validation, honeypot field `_gotcha` (Formspree's name), posts `FormData` with `Accept: application/json`, shows success/error messages.

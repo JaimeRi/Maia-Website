@@ -4,6 +4,8 @@ import { t, type Lang } from '../lib/i18n';
 import media from '../data/media.json';
 
 interface Props { lang: Lang }
+// tile: "dark" = black tile for a light-coloured logo; the others get a white one.
+type CareerLogo = { name: string; label: string; src: string; url: string; tile?: 'dark' };
 const d = t(Astro.props.lang);
 ---
 <section id="career" class="section section--band career" aria-labelledby="career-title">
@@ -16,8 +18,8 @@ const d = t(Astro.props.lang);
       </div>
     </div>
     <ul class="career__logos">
-      {media.careerLogos.map((logo) => (
-        <li><Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} class="career__logo" /></li>
+      {(media.careerLogos as CareerLogo[]).map((logo) => (
+        <li><Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} newTab class={`career__logo${logo.src ? ` career__logo--${logo.tile ?? 'light'}` : ''}`} /></li>
       ))}
     </ul>
   </div>
@@ -35,11 +37,15 @@ const d = t(Astro.props.lang);
     list-style: none;
   }
   .career :global(.career__logo) { height: 64px; border-radius: 14px; font-size: 9px; padding: 0 6px; }
+  .career :global(.career__logo--light), .career :global(.career__logo--dark) { height: 84px; padding: 10px; }
+  .career :global(.career__logo--light) { background: #fff; }
+  .career :global(.career__logo--dark) { background: #000; box-shadow: inset 0 0 0 1px var(--color-slate); }
   @media (min-width: 1024px) {
     .career__grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; }
     .career__grid .section-title { margin: 0; min-width: 0; }
     .career__text { font-size: 19px; }
     .career__logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
     .career :global(.career__logo) { height: 80px; border-radius: 16px; font-size: 11px; padding: 0 10px; }
+    .career :global(.career__logo--light), .career :global(.career__logo--dark) { height: 112px; padding: 14px 16px; }
   }
 </style>

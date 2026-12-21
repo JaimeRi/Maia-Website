@@ -7,14 +7,15 @@ interface Props {
   label: string;
   src?: string;
   url?: string;
+  newTab?: boolean;
   class?: string;
 }
-const { name, label, src, url, class: cls } = Astro.props;
+const { name, label, src, url, newTab = false, class: cls } = Astro.props;
 const Tag = url ? 'a' : 'div';
 ---
-<Tag class:list={['logo', !src && 'logo--empty', cls]} href={url || undefined} aria-label={url ? name : undefined}>
+<Tag class:list={['logo', !src && 'logo--empty', cls]} href={url || undefined} target={url && newTab ? '_blank' : undefined} rel={url && newTab ? 'noopener' : undefined} aria-label={url ? name : undefined}>
   {src ? (
-    <Media src={src} alt={name} label={label} fit="contain" class="logo__media" />
+    <Media src={src} alt={name} label={label} fit="contain" sizes="200px" class="logo__media" />
   ) : (
     <span class="logo__label" aria-hidden={url ? 'true' : undefined}>{label}</span>
   )}

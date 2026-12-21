@@ -39,7 +39,7 @@ const d = t(Astro.props.lang);
       </div>
       <div class="hero__logos">
         {media.heroLogos.map((logo) => (
-          <Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} class="hero__logo" />
+          <Logo name={logo.name} label={logo.label} src={logo.src} url={logo.url} newTab class={`hero__logo${logo.src ? ' hero__logo--image' : ''}`} />
         ))}
       </div>
     </div>
@@ -110,6 +110,7 @@ const d = t(Astro.props.lang);
   .hero__cta-video { flex: 1 1 auto; }
   .hero__logos { display: flex; gap: 10px; margin-top: 22px; }
   .hero :global(.hero__logo) { width: 112px; height: 44px; font-size: 9px; }
+  .hero :global(.hero__logo--image) { height: 68px; padding: 6px 8px; background: #fff; }
 
   @media (min-width: 768px) {
     .hero__visual { height: clamp(420px, 62svh, 720px); }
@@ -165,6 +166,7 @@ const d = t(Astro.props.lang);
     .hero__actions { gap: 12px; margin-top: 28px; }
     .hero__logos { gap: 16px; margin-top: 40px; }
     .hero :global(.hero__logo) { width: 132px; height: 52px; font-size: 10px; }
+    .hero :global(.hero__logo--image) { width: 140px; height: 84px; padding: 8px 10px; }
   }
   @media (min-width: 1440px) {
     .hero__roles { font-size: 21px; }

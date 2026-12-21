@@ -12,6 +12,8 @@ interface Props {
   title: string;            // accessible name, e.g. "Skills video"
   label: string;            // placeholder label, e.g. "[SKILLS VIDEO, 16:9]"
   youtube?: string;
+  start?: number;           // YouTube only: play from this second …
+  end?: number;             // … to this second (one clip of a long video)
   vimeo?: string;
   mp4?: string;
   poster?: string;          // image file name in src/assets/
@@ -25,7 +27,7 @@ interface Props {
   class?: string;
 }
 const {
-  title, label, youtube, vimeo, mp4, poster, posterAlt, size = 'lg', playLabel,
+  title, label, youtube, start, end, vimeo, mp4, poster, posterAlt, size = 'lg', playLabel,
   placeholderAlign = 'center', sizes, ratio, id, class: cls,
 } = Astro.props;
 
@@ -38,7 +40,8 @@ const youtubeId = (value: string) => {
 };
 if (youtube) {
   kind = 'iframe';
-  embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId(youtube))}?autoplay=1&rel=0&playsinline=1`;
+  embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId(youtube))}?autoplay=1&rel=0&playsinline=1`
+    + (start ? `&start=${start}` : '') + (end ? `&end=${end}` : '');
 } else if (vimeo) {
   kind = 'iframe';
   embed = `https://player.vimeo.com/video/${encodeURIComponent(vimeo)}?autoplay=1&dnt=1`;

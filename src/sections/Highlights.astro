@@ -5,19 +5,29 @@ import highlights from '../data/highlights.json';
 
 interface Props { lang: Lang }
 const d = t(Astro.props.lang);
+type Item = { id: string; youtube?: string; vimeo?: string; mp4?: string; start?: number; end?: number; poster?: string };
+const texts: Record<string, { title: string; caption: string }> = d.highlights.items;
+const items = (highlights.items as Item[]).map((item, i) => ({
+  ...item,
+  label: `[VIDEO ${i + 1}]`,
+  title: texts[item.id]?.title ?? '[GAME TITLE]',
+  caption: texts[item.id]?.caption ?? '',
+}));
 const VISIBLE = 3; // first row on desktop, first 3 on phone
 ---
 <section id="highlights" class="section section--band highlights" aria-labelledby="highlights-title">
   <div class="container">
     <h2 id="highlights-title" class="section-title">{d.highlights.title}</h2>
     <ul class="highlights__grid is-collapsed" id="highlights-list" data-highlights>
-      {highlights.items.map((item, i) => (
+      {items.map((item, i) => (
         <li class:list={['highlight', i >= VISIBLE && 'highlight--extra']}>
           <VideoEmbed
-            title={item.title}
+            title={[item.title, item.caption].filter(Boolean).join(' – ')}
             label={item.label}
             playLabel={d.ui.playVideo}
             youtube={item.youtube}
+            start={item.start}
+            end={item.end}
             vimeo={item.vimeo}
             mp4={item.mp4}
             poster={item.poster}
@@ -26,11 +36,11 @@ const VISIBLE = 3; // first row on desktop, first 3 on phone
             class="highlight__video"
           />
           <h3 class="highlight__title">{item.title}</h3>
-          <p class="highlight__date">{item.date}</p>
+          <p class="highlight__caption">{item.caption}</p>
         </li>
       ))}
     </ul>
-    {highlights.items.length > VISIBLE && (
+    {items.length > VISIBLE && (
       <div class="highlights__more">
         <button
           type="button"
@@ -58,7 +68,7 @@ const VISIBLE = 3; // first row on desktop, first 3 on phone
   .highlights__grid.is-collapsed .highlight--extra { display: none; }
   .highlights :global(.highlight__video) { --video-radius: var(--radius-card-s); }
   .highlight__title { margin-top: 12px; font-size: 17px; font-weight: 600; line-height: 1.3; }
-  .highlight__date { font-size: 14px; color: var(--color-text-faint); }
+  .highlight__caption { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--color-text-muted); }
   .highlights__more { display: flex; justify-content: center; margin-top: 32px; }
   @media (min-width: 768px) {
     .highlights__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

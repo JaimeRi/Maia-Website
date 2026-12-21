@@ -8,7 +8,7 @@
 3b. **Hero name size on phones.** With the real Inter Tight font, "García Sacharow" at 52px does not fit on one line on phones narrower than ~420px (the mockup used a fallback font). The name scales down slightly (about 44–49px on common phones) so it stays on 2 lines, as specified.
 4. **Contact form backend.** No endpoint yet. Choose a service (e.g. Formspree) or a serverless function and set `PUBLIC_CONTACT_ENDPOINT`. Until then the form validates but shows its error message and sends nothing.
 5. **Contact form messages.** The brief has no wording for validation, sending, success and error messages, so plain functional English messages were added in `src/i18n/en.json` → `contact` (`errorName`, `errorEmail`, `errorMessage`, `errorConsent`, `sending`, `success`, `error`). Please approve or reword. The same applies to a few screen-reader / UI labels in `ui` (Skip to content, Open menu, Close menu, Close, Play video, Enlarge photo).
-6. ~~**Video host.**~~ Decided 18 Dec: YouTube. The skills video (Short `K7AVGoI8BEA`) is in, as a tall 9:16 frame left of the stat cards, loading only on click via youtube-nocookie.com. "Watch skills video" in the hero scrolls to it and starts it. Its cover picture is the screenshot Jaime sent (`src/assets/skills-poster.jpg`, 408×726 px: sharp on phones, slightly soft on high-resolution desktop screens; a larger still can replace it). Still needed: the YouTube links for the 12 highlights. The **Privacy Policy** text should mention the YouTube embed.
+6. ~~**Video host.**~~ Decided 18 Dec: YouTube. The skills video (Short `K7AVGoI8BEA`) is in, as a tall 9:16 frame left of the stat cards, loading only on click via youtube-nocookie.com. "Watch skills video" in the hero scrolls to it and starts it. Its cover picture is the screenshot Jaime sent (`src/assets/skills-poster.jpg`, 408×726 px: sharp on phones, slightly soft on high-resolution desktop screens; a larger still can replace it). The 12 highlights are in too (21 Dec). **Still open: streaming rights** for the highlight videos and their cover pictures, which Jaime is clarifying; settle this before the site goes public. The **Privacy Policy** text should mention the YouTube embed.
 7. **Domain / hosting.** Set `SITE_URL` once the domain is known (needed for correct canonical, hreflang and Open Graph URLs).
 8. **Legal page URLs.** `/impressum/` and `/privacy/` are used in every language (`/de/privacy/`, …). Say if you want e.g. `/de/datenschutz/` instead.
 9. **Footer year.** `© [YEAR]` is kept as a placeholder. It can show the current year automatically if you prefer.
@@ -21,14 +21,14 @@
 | Where | Placeholder |
 |---|---|
 | SEO | `[META DESCRIPTION]`, `[OG IMAGE]` (1200×630, save as `public/og.jpg`) |
-| Hero | `[LOGO UNTOUCHABLES]`, `[LOGO SPORTINTERNAT PADERBORN]` (hero photo added 18 Dec: `src/assets/hero.jpg`) |
+| Hero | ~~2 logos~~ added 21 Dec (hero photo added 18 Dec: `src/assets/hero.jpg`) |
 | Skills | `[HEIGHT]`, `[WEIGHT]` |
 | Bundesliga 2026 | ~~`[STATS CHART]`~~ done: interactive chart from Jaime's file |
-| Career | 6 logos: Untouchables, Wesseling Vermins, Berlin Ravens, Berlin Wizards, BSV NRW, BSV Berlin/Brandenburg; **link URLs** for all except Untouchables |
+| Career | ~~6 logos + links~~ added 21 Dec (`src/assets/logos/`). **Ravens**: their site is under construction (Jaime, 21 Dec 2026); the logo in use comes from bsvbb.de, check logo and link again once their site is up |
 | National Team | ~~photo and table~~ done.  Photo credit © Patrick Mohr confirmed. |
-| Game Highlights | `[VIDEO 1]` … `[VIDEO 12]` with `[GAME TITLE]` and `[DATE]` |
+| Game Highlights | ~~videos, titles~~ done (captions replace `[DATE]`). Spelling and the sacrifice fly opponent (Cologne Cardinals) confirmed 21 Dec. |
 | Coaches | `[COACH PHOTO 1–3]`, 3 quotes, 3 × `[NAME]` |
-| Media Kit | `[PHOTO 1]` … `[PHOTO 8]` (4:3), `[PLAYER PROFILE PDF]`, `[PHOTO PACK ZIP]` (placeholder files in `public/downloads/`) |
+| Media Kit | ~~photos~~ done (12 with credits; descriptions for screen readers in `media.json` → `gallery` were written by Claude, please check). `[PLAYER PROFILE PDF]`, `[PHOTO PACK ZIP]` (placeholder files in `public/downloads/`) |
 | Footer | `[INSTAGRAM]` URL, `[YEAR]` |
 | Legal | `[IMPRESSUM TEXT]`, `[PRIVACY POLICY TEXT]` |
 | All images | `[ALT TEXT]` descriptions |
