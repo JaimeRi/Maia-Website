@@ -29,7 +29,9 @@
     "defense": [
       { "key": "fielding", "value": ".993" },
       { "key": "passedBalls", "value": "3" },
-      { "key": "runnersCaught", "value": "8" }
+      { "key": "runnersCaught", "value": "8" },
+      { "key": "stolenBasesAllowed", "value": "20" },
+      { "key": "caughtStealingRate", "value": "29%" }
     ]
   }
 }

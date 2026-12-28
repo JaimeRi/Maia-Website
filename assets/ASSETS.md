@@ -17,7 +17,7 @@ Suggested filenames are only a convention.
 | Highlights | [VIDEO 1] … [VIDEO 12] + [GAME TITLE] + [DATE] | video ids/URLs + 16:9 posters | highlights data file |
 | Coaches | [COACH PHOTO 1–3] + [NAME] + quote | square, ≥ 400 px | coach-1.jpg … coach-3.jpg |
 | Media Kit | [PHOTO 1] … [PHOTO 8] | 4:3 | media-1.jpg … media-8.jpg |
-| Media Kit | Player profile | PDF | public/downloads/maia-garcia-sacharow-profile.pdf |
+| Media Kit | Player profile | PDF | public/downloads/maia-garcia-sacharow-recruiting-profile.pdf |
 | Media Kit | Photo pack | ZIP | public/downloads/maia-garcia-sacharow-photos.zip |
 | Footer | [INSTAGRAM] | profile URL | — |
 | Legal | [IMPRESSUM TEXT], [PRIVACY POLICY TEXT] | text | — |

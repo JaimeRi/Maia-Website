@@ -33,6 +33,7 @@
     "roles": "[ES TRANSLATION] Catcher · Third base · Outfield",
     "ctaVideo": "[ES TRANSLATION] Watch skills video",
     "ctaStats": "[ES TRANSLATION] See stats",
+    "ctaProfile": "[ES TRANSLATION] Download recruiting profile",
     "text": "[ES TRANSLATION] Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
   },
   "skills": {
@@ -42,7 +43,7 @@
   },
   "about": {
     "label": "[ES TRANSLATION] About",
-    "text": "[ES TRANSLATION] Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 11th grade and live at the sports boarding school in Paderborn.",
+    "text": "[ES TRANSLATION] Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 12th grade and live at the sports boarding school in Paderborn.",
     "photoLabel": "[ABOUT PHOTO]"
   },
   "bundesliga": {
@@ -98,7 +99,9 @@
     "slg": "SLG",
     "fielding": "[ES TRANSLATION] Fielding",
     "passedBalls": "[ES TRANSLATION] Passed balls",
-    "runnersCaught": "[ES TRANSLATION] Runners caught stealing"
+    "runnersCaught": "[ES TRANSLATION] Runners caught stealing",
+    "stolenBasesAllowed": "[ES TRANSLATION] Stolen bases allowed",
+    "caughtStealingRate": "[ES TRANSLATION] Caught-stealing rate"
   },
   "career": {
     "title": "[ES TRANSLATION] Career",
@@ -202,7 +205,7 @@
   },
   "mediaKit": {
     "title": "[ES TRANSLATION] Media Kit",
-    "downloadProfile": "[ES TRANSLATION] Download player profile (PDF)",
+    "downloadProfile": "[ES TRANSLATION] Download recruiting profile (PDF)",
     "downloadPhotos": "[ES TRANSLATION] Download photo pack",
     "photoLabel": "[PHOTO {n}]"
   },

@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "profile": "node scripts/profile/build.mjs",
     "i18n:scaffold": "node scripts/scaffold-translations.mjs"
   },
   "dependencies": {

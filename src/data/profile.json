@@ -1,0 +1,44 @@
+{
+  "_comment": "Texts and open details for the recruiting profile PDF. Numbers from the website (skills, Bundesliga 2026, national team) are read from stats.json and national-team.csv. Anything in [BRACKETS] is still missing and shows as a grey box. After a change run: npm run profile",
+  "photoCredit": "Photo: © Patrick Mohr",
+  "skillsVideo": "https://youtube.com/shorts/K7AVGoI8BEA",
+  "status": "[STATUS, E.G. UNCOMMITTED]",
+  "rail": [
+    { "label": "Jersey number", "value": "[NO.]" },
+    { "label": "Nationality", "value": "German / Colombian" }
+  ],
+  "extraMetrics": [
+    { "label": "Exit velocity", "value": "[MPH]" },
+    { "label": "Home to first", "value": "[SEC]" }
+  ],
+  "metricsNote": "[MEASURED: DATE, BY WHOM]",
+  "season2025": "[2025 STATS: G · AVG · OPS · RBI · SB]",
+  "academics": [
+    { "label": "School", "value": "12th grade, Gymnasium Schloß Neuhaus" },
+    { "label": "Boarding", "value": "Sportinternat Paderborn" },
+    { "label": "Grade average", "value": "[GPA / GERMAN AVERAGE]" },
+    { "label": "Languages", "value": "German and Spanish (first languages), English, French" },
+    { "label": "English test", "value": "[TOEFL / IELTS / DUOLINGO SCORE]" },
+    { "label": "Field of study", "value": "[INTENDED MAJOR]" },
+    { "label": "NCAA eligibility", "value": "[ELIGIBILITY CENTER ID]" }
+  ],
+  "path": [
+    { "when": "Age 11", "what": "Starts baseball, Berlin Wizards" },
+    { "when": "Age 13", "what": "Starts softball" },
+    { "when": "2025", "what": "First Bundesliga season, Berlin Ravens" },
+    { "when": "2026", "what": "Untouchables Paderborn, Germany U18 & U22" }
+  ],
+  "alsoPlayed": "Also: Wesseling Vermins junior team, Länderpokal for Berlin/Brandenburg and North Rhine-Westphalia, Deutschlandpokal.",
+  "honours": "[AWARDS AND TEAM TITLES]",
+  "references": [
+    { "role": "Sport Director, Sportinternat Paderborn", "value": "[NAME, EMAIL]" },
+    { "role": "Coach, German National Team U22", "value": "[NAME, EMAIL]" }
+  ],
+  "contact": [
+    { "label": "Email", "value": "jrgarcia.marquez@gmail.com", "href": "mailto:jrgarcia.marquez@gmail.com" },
+    { "label": "Parent", "value": "Jaime García" },
+    { "label": "Website", "value": "[WEBSITE ADDRESS]" },
+    { "label": "Instagram", "value": "[INSTAGRAM]" }
+  ],
+  "asOf": "December 2026"
+}

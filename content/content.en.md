@@ -16,7 +16,7 @@ Rules from the client (Jaime):
 - Background: [HERO IMAGE, 16:9] (player photo; slow zoom later)
 - Headline (2 lines): **Maia** / **García Sacharow** (all white)
 - Below headline: Catcher · Third base · Outfield
-- Buttons: "Watch skills video" (→ #skills) · "See stats" (→ #stats)
+- Buttons: "Watch skills video" (→ #skills) · "See stats" (→ #stats) · "Download recruiting profile" (→ PDF)
 - Right-hand text: "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
 - Logos (links):
   - Untouchables → https://www.untouchables.eu/
@@ -42,7 +42,7 @@ Pop time, Throwing speed and 60-yard dash values are shown in the accent colour.
 
 ## 4. About
 Label: About
-- Text: "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 11th grade and live at the sports boarding school in Paderborn."
+- Text: "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 12th grade and live at the sports boarding school in Paderborn."
 - Image: [ABOUT PHOTO] (portrait 4:5, right of the text on desktop, below it on phone)
 
 ## 5. Bundesliga 2026 (anchor #stats)
@@ -52,7 +52,7 @@ Label: About
 - **Offense** (left on desktop)
   - Highlight cards (large, accent colour): AVG .415 · OBP .506 · OPS 1.199 · Stolen bases 15
   - Small cards: Runs 30 · Hits 27 · RBI 16 · Home runs 2 · Doubles 8 · Triples 2 · SLG .692
-- **Defense** (right on desktop): Fielding .993 · Passed balls 3 · Runners caught stealing 8
+- **Defense** (right on desktop): Fielding .993 · Passed balls 3 · Runners caught stealing 8 · Stolen bases allowed 20 · Caught-stealing rate 29%
 - Below the band: "Official stats:" + link https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/statistiken-softball-bundesliga-nord/
   (link text used in mockup: "baseball-softball.de › Softball Bundesliga Nord")
 - [STATS CHART] (70% width centred on desktop, full width on phone), then the same "Official stats:" link again
@@ -98,7 +98,7 @@ Three cards, in this order:
 ## 10. Media Kit (anchor #media)
 Title: **Media Kit**
 - Gallery: 12 competition photos (4:3), each with its credit: 1–6 Photo: © Patrick Mohr · 7–8 Photo: © Adam Kazmierczak · 9–12 Photo: © Jaime García
-- Button: "Download player profile (PDF)" → [PLAYER PROFILE PDF]
+- Button: "Download recruiting profile (PDF)" → same PDF as in the hero
 - Button: "Download photo pack" → [PHOTO PACK ZIP]
 
 ## 11. Contact (anchor #contact)

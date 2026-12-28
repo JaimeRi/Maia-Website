@@ -67,6 +67,7 @@ Anything still in `[BRACKETS]` is a placeholder and shows as a grey box or brack
   Set `poster` to an image in `src/assets/` (16:9; 9:16 for the skills video, which is a vertical YouTube Short). Nothing loads from YouTube/Vimeo until the visitor presses play.
 - **Stats chart** (Bundesliga section): interactive chart drawn by `src/components/StatsChart.astro`, no library. Data in `src/data/stats-chart.json`: one entry per game in `games` and one value per game in each stat's `values` (`null` = not played). Season totals are added up by the chart. To add a game, append it to `games` and its value to every stat. Wording (stat names, "per game", "Replay" …) is in `src/i18n/*.json` under `bundesliga.chart`.
 - **Downloads**: replace the two files in `public/downloads/` (keep the names, or change the paths in `media.json` → `downloads`).
+- **Recruiting profile PDF**: texts and open details are in `src/data/profile.json`; the numbers come from `stats.json` and `national-team.csv`. Run `npm run profile` after any change (needs Chrome, Chromium or Brave) to rewrite the PDF in `public/downloads/`. Layout: `scripts/profile/build.mjs`.
 - **Instagram**: set `media.json` → `instagram` to the profile URL; the footer pill becomes a link.
 - **Open Graph image**: put a 1200×630 `og.jpg` in `public/`; it is picked up automatically.
 - **Favicon**: none yet. Add `public/favicon.svg` and change the `<link rel="icon">` line in `src/layouts/Layout.astro`.

@@ -33,6 +33,7 @@
     "roles": "Catcher · Third base · Outfield",
     "ctaVideo": "Watch skills video",
     "ctaStats": "See stats",
+    "ctaProfile": "Download recruiting profile",
     "text": "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
   },
   "skills": {
@@ -42,7 +43,7 @@
   },
   "about": {
     "label": "About",
-    "text": "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 11th grade and live at the sports boarding school in Paderborn.",
+    "text": "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 12th grade and live at the sports boarding school in Paderborn.",
     "photoLabel": "[ABOUT PHOTO]"
   },
   "bundesliga": {
@@ -98,7 +99,9 @@
     "slg": "SLG",
     "fielding": "Fielding",
     "passedBalls": "Passed balls",
-    "runnersCaught": "Runners caught stealing"
+    "runnersCaught": "Runners caught stealing",
+    "stolenBasesAllowed": "Stolen bases allowed",
+    "caughtStealingRate": "Caught-stealing rate"
   },
   "career": {
     "title": "Career",
@@ -202,7 +205,7 @@
   },
   "mediaKit": {
     "title": "Media Kit",
-    "downloadProfile": "Download player profile (PDF)",
+    "downloadProfile": "Download recruiting profile (PDF)",
     "downloadPhotos": "Download photo pack",
     "photoLabel": "[PHOTO {n}]"
   },
