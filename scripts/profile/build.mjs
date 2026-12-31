@@ -32,14 +32,13 @@ const row = (label, value, href) => `<div class="row"><dt>${esc(label)}</dt><dd>
 const small = (label, value) => `<div><b>${tx(value)}</b><span>${esc(label)}</span></div>`;
 const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
 
-// Softball field, seen from above: the positions Maia plays are filled.
-const field = `<svg viewBox="0 0 200 172" class="field" role="img" aria-label="Positions: catcher, third base, outfield">
+// Softball field, seen from above: the position Maia plays is filled.
+const field = `<svg viewBox="0 0 200 172" class="field" role="img" aria-label="Position: catcher">
   <path d="M100 150 L18 68 A116 116 0 0 1 182 68 Z" fill="#f5f5f7" stroke="#c7c7cc"/>
   <path d="M100 150 L62 112 L100 74 L138 112 Z" fill="#fff" stroke="#c7c7cc"/>
   <g fill="#fff" stroke="#86868b"><path d="M100 70l4 4-4 4-4-4zM138 108l4 4-4 4-4-4z"/></g>
-  <g fill="#1d1d1f"><circle cx="48" cy="62" r="5"/><circle cx="100" cy="46" r="5"/><circle cx="152" cy="62" r="5"/><circle cx="62" cy="106" r="6"/></g>
   <circle cx="100" cy="152" r="9" fill="#f92b40"/>
-  <g font-family="Inter" font-size="10.5" font-weight="600" fill="#1d1d1f"><text x="114" y="164">Catcher</text><text x="0" y="128">Third base</text><text x="100" y="26" text-anchor="middle">Outfield</text></g>
+  <g font-family="Inter" font-size="10.5" font-weight="600" fill="#1d1d1f"><text x="114" y="164">Catcher</text></g>
 </svg>`;
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maia García Sacharow – Recruiting Profile</title><style>
@@ -148,7 +147,7 @@ footer{border-top:.25mm solid #d2d2d7;padding-top:2mm;font-size:6.8pt;color:#5a5
   </section>
   <div class="two">
     <section class="facts"><div class="head"><h2>School</h2></div><dl>${p.academics.map((r) => row(r.label, r.value)).join('')}</dl></section>
-    <section><div class="head"><h2>Positions</h2></div>${field}</section>
+    <section><div class="head"><h2>Position</h2></div>${field}</section>
   </div>
   <section>
     <div class="head"><h2>References</h2></div>

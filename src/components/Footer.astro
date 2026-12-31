@@ -16,13 +16,7 @@ const d = t(lang);
       <ul>
         <li><a href={pagePath(lang, 'impressum')}>{d.footer.impressum}</a></li>
         <li><a href={pagePath(lang, 'privacy')}>{d.footer.privacy}</a></li>
-        <li>
-          {media.instagram ? (
-            <a class="pill" href={media.instagram} rel="me noopener">{d.footer.instagram}</a>
-          ) : (
-            <span class="pill">{d.footer.instagram}</span>
-          )}
-        </li>
+        {media.instagram && <li><a class="pill" href={media.instagram} rel="me noopener">{d.footer.instagram}</a></li>}
       </ul>
     </nav>
   </div>

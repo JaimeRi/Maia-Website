@@ -47,7 +47,7 @@
   ],
   "path": [
     {
-      "when": "Age 11",
+      "when": "Age 12",
       "what": "Starts baseball, Berlin Wizards"
     },
     {
@@ -90,13 +90,9 @@
     {
       "label": "Website",
       "value": "[WEBSITE ADDRESS]"
-    },
-    {
-      "label": "Instagram",
-      "value": "[INSTAGRAM]"
     }
   ],
   "asOf": "December 2026",
-  "roles": "Catcher · Third base · Outfield",
+  "roles": "Catcher",
   "lead": "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
 }

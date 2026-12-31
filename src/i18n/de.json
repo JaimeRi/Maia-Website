@@ -20,7 +20,7 @@
   "nav": {
     "about": "[DE TRANSLATION] About",
     "skills": "[DE TRANSLATION] Skills",
-    "stats": "[DE TRANSLATION] Bundesliga",
+    "stats": "Bundesliga",
     "national": "[DE TRANSLATION] National Team",
     "highlights": "[DE TRANSLATION] Highlights",
     "media": "[DE TRANSLATION] Media",
@@ -28,11 +28,11 @@
   },
   "hero": {
     "imageLabel": "[HERO IMAGE, 16:9]",
-    "roles": "[DE TRANSLATION] Catcher",
+    "roles": "Catcherin",
     "ctaVideo": "[DE TRANSLATION] Watch skills video",
     "ctaStats": "[DE TRANSLATION] See stats",
     "ctaProfile": "[DE TRANSLATION] Download recruiting profile",
-    "text": "[DE TRANSLATION] Catcher for the Untouchables Paderborn and the German National Teams U-18 and U-22"
+    "text": "Catcherin der Untouchables Paderborn und der deutschen Nationalmannschaften U-18 und U-22"
   },
   "skills": {
     "title": "[DE TRANSLATION] Skills",
@@ -43,45 +43,45 @@
     "label": "[DE TRANSLATION] About",
     "photoLabel": "[ABOUT PHOTO]",
     "paragraphs": [
-      "[DE TRANSLATION] I started playing baseball at 12, and although I loved to catch from the beginning, I'll admit my pitching wasn't bad either. I played with the Berlin Wizards until I was 15. Then softball caught me, and I became the catcher for the Berlin Ravens in the local league.",
-      "[DE TRANSLATION] At 14, I was called up to the German National Team for the first time. I played my first European Championship, the U15.",
-      "[DE TRANSLATION] Then the Ravens moved up to the Bundesliga, and in 2025, at 15, I made my debut in Germany's top league.",
-      "[DE TRANSLATION] That same year I left Berlin for Paderborn. I now live at the sports boarding school and play for the Untouchables, where I played my second Bundesliga season in 2026.",
-      "[DE TRANSLATION] My days are a mix of school (Gymnasium Schloss Neuhaus, 12th grade), daily training at the sport facilities, and games on the weekends.",
-      "[DE TRANSLATION] Along the way, I've represented Germany at European Championships with both the U18 and the U22 National Teams."
+      "Mit 12 habe ich angefangen, Baseball zu spielen. Obwohl ich von Anfang an am liebsten gefangen habe, muss ich zugeben, dass auch mein Pitching nicht schlecht war. Bis ich 15 war, habe ich bei den Berlin Wizards gespielt. Dann hat mich der Softball gepackt, und ich wurde Catcherin der Berlin Ravens in der lokalen Liga.",
+      "Mit 14 wurde ich zum ersten Mal in die deutsche Nationalmannschaft berufen. Ich habe meine erste Europameisterschaft gespielt, die U15.",
+      "Dann sind die Ravens in die Bundesliga aufgestiegen, und 2025, mit 15, habe ich mein Debüt in Deutschlands höchster Spielklasse gegeben.",
+      "Im selben Jahr bin ich von Berlin nach Paderborn gezogen. Jetzt wohne ich im Sportinternat und spiele für die Untouchables, mit denen ich 2026 meine zweite Bundesliga-Saison gespielt habe.",
+      "Mein Alltag ist eine Mischung aus Schule (Gymnasium Schloss Neuhaus, 12. Klasse), täglichem Training in den Sportanlagen und Spielen am Wochenende.",
+      "Nebenbei habe ich Deutschland bei Europameisterschaften sowohl mit der U18- als auch mit der U22-Nationalmannschaft vertreten."
     ],
-    "statsLine": "[DE TRANSLATION] Here you can check all career stats as part of the German Baseball and Softball Federation:",
-    "federation": "[DE TRANSLATION] German Baseball and Softball Federation",
+    "statsLine": "Hier findest du alle Karrierestatistiken beim Deutschen Baseball und Softball Verband:",
+    "federation": "Deutscher Baseball und Softball Verband",
     "milestones": {
-      "title": "[DE TRANSLATION] Honors and Milestones",
-      "count": "[DE TRANSLATION] {n} milestones",
-      "age": "[DE TRANSLATION] Age {n}",
-      "placement": "[DE TRANSLATION] {place} of {n}",
-      "wbsc": "[DE TRANSLATION] View on WBSC Europe",
+      "title": "Erfolge und Meilensteine",
+      "count": "{n} Meilensteine",
+      "age": "Alter: {n}",
+      "placement": "Platz {place} von {n}",
+      "wbsc": "Bei WBSC Europe ansehen",
       "items": {
         "mvpDraft": {
-          "title": "[DE TRANSLATION] MVP",
-          "detail": "[DE TRANSLATION] U18 German Bundesliga Draft"
+          "title": "MVP",
+          "detail": "U18-Draft der deutschen Bundesliga"
         },
         "mip": {
-          "title": "[DE TRANSLATION] MIP (Most Improved Player)",
-          "detail": "[DE TRANSLATION] Untouchables, German Bundesliga"
+          "title": "MIP (Most Improved Player)",
+          "detail": "Untouchables, deutsche Bundesliga"
         },
         "laenderpokal": {
-          "title": "[DE TRANSLATION] Second place",
-          "detail": "[DE TRANSLATION] Länderpokal U19 with NRW"
+          "title": "Zweiter Platz",
+          "detail": "Länderpokal U19 mit NRW"
         },
         "u22Euro": {
-          "title": "[DE TRANSLATION] U22 German National Team",
-          "detail": "[DE TRANSLATION] European Championship, Ostrava"
+          "title": "Deutsche U22-Nationalmannschaft",
+          "detail": "Europameisterschaft, Ostrava"
         },
         "u18Euro": {
-          "title": "[DE TRANSLATION] U18 German National Team",
-          "detail": "[DE TRANSLATION] European Championship, Pamplona"
+          "title": "Deutsche U18-Nationalmannschaft",
+          "detail": "Europameisterschaft, Pamplona"
         },
         "u15Euro": {
-          "title": "[DE TRANSLATION] U15 German National Team",
-          "detail": "[DE TRANSLATION] European Championship, Prague"
+          "title": "Deutsche U15-Nationalmannschaft",
+          "detail": "Europameisterschaft, Prag"
         }
       }
     }
@@ -116,8 +116,8 @@
         "ops": "OPS"
       }
     },
-    "sectionTitle": "[DE TRANSLATION] German Softball Bundesliga",
-    "schedule": "[DE TRANSLATION] The complete schedule for the Bundesliga 2027 regular season can be seen here"
+    "sectionTitle": "Deutsche Softball-Bundesliga",
+    "schedule": "Den kompletten Spielplan der Bundesliga-Hauptrunde 2027 findest du hier"
   },
   "statLabels": {
     "batsThrows": "[DE TRANSLATION] Bats / Throws",
@@ -143,9 +143,9 @@
     "runnersCaught": "[DE TRANSLATION] Runners caught stealing",
     "stolenBasesAllowed": "[DE TRANSLATION] Stolen bases allowed",
     "caughtStealingRate": "[DE TRANSLATION] Caught-stealing rate",
-    "exitVelocity": "[DE TRANSLATION] Exit velocity",
-    "homeToFirst": "[DE TRANSLATION] Home to first",
-    "team": "[DE TRANSLATION] Team"
+    "exitVelocity": "Exit Velocity",
+    "homeToFirst": "Home to First",
+    "team": "Team"
   },
   "national": {
     "title": "[DE TRANSLATION] German National Team",
@@ -244,7 +244,7 @@
     "copyright": "© [YEAR] Maia García Sacharow",
     "impressum": "Impressum",
     "privacy": "[DE TRANSLATION] Privacy Policy",
-    "instagram": "[INSTAGRAM]"
+    "instagram": "Instagram"
   },
   "legal": {
     "impressumTitle": "Impressum",
@@ -253,10 +253,10 @@
     "privacyText": "[PRIVACY POLICY TEXT]"
   },
   "nextGame": {
-    "label": "[DE TRANSLATION] Next game",
-    "versus": "[DE TRANSLATION] vs.",
-    "and": "[DE TRANSLATION] and",
-    "doubleheader": "[DE TRANSLATION] doubleheader",
-    "watch": "[DE TRANSLATION] Watch live on YouTube"
+    "label": "Nächstes Spiel",
+    "versus": "gegen",
+    "and": "und",
+    "doubleheader": "Doubleheader",
+    "watch": "Live auf YouTube ansehen"
   }
 }

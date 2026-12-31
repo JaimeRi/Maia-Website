@@ -7,7 +7,9 @@ import years from '../data/milestones.json';
 interface Props { lang: Lang }
 const d = t(Astro.props.lang);
 const m = d.about.milestones;
-type Entry = { id: string; host?: string; placement?: string; teams?: number; url?: string };
+type Entry = { id: string; host?: string; placement?: number; teams?: number; url?: string };
+// English needs an ordinal (7th); the German and Spanish texts use the plain number.
+const rank = (n: number) => (Astro.props.lang === 'en' ? `${n}${['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? 'th'}` : String(n));
 const total = years.reduce((n, y) => n + y.items.length, 0);
 ---
 <details class="ms">
@@ -32,7 +34,7 @@ const total = years.reduce((n, y) => n + y.items.length, 0);
                   {e.host && (
                     <p class="ms__meta">
                       <span class="ms__flag" role="img" aria-label={country} title={country} set:html={FLAGS[e.host]} />
-                      <span class="ms__badge">{m.placement.replace('{place}', e.placement!).replace('{n}', String(e.teams))}</span>
+                      <span class="ms__badge">{m.placement.replace('{place}', rank(e.placement!)).replace('{n}', String(e.teams))}</span>
                       <a href={e.url} target="_blank" rel="noopener">{m.wbsc}<span class="visually-hidden">: {text.title}</span></a>
                     </p>
                   )}

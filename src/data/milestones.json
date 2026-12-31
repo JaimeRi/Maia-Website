@@ -5,19 +5,19 @@
       { "id": "mvpDraft" },
       { "id": "mip" },
       { "id": "laenderpokal" },
-      { "id": "u22Euro", "host": "CZ", "placement": "7th", "teams": 19, "url": "https://www.wbsceurope.org/en/events/2026-u22-womens-eurosoftball/teams/42181/players/773673" }
+      { "id": "u22Euro", "host": "CZ", "placement": 7, "teams": 19, "url": "https://www.wbsceurope.org/en/events/2026-u22-womens-eurosoftball/teams/42181/players/773673" }
     ]
   },
   {
     "year": 2025, "age": 16,
     "items": [
-      { "id": "u18Euro", "host": "ES", "placement": "8th", "teams": 17, "url": "https://www.wbsceurope.org/en/events/2025-u-18-womens-softball-european-championship/teams/34589/players/609302" }
+      { "id": "u18Euro", "host": "ES", "placement": 8, "teams": 17, "url": "https://www.wbsceurope.org/en/events/2025-u-18-womens-softball-european-championship/teams/34589/players/609302" }
     ]
   },
   {
     "year": 2024, "age": 14,
     "items": [
-      { "id": "u15Euro", "host": "CZ", "placement": "5th", "teams": 13, "url": "https://www.wbsceurope.org/en/events/2024-u-15-womens-softball-european-championship/teams/29235/players/451061" }
+      { "id": "u15Euro", "host": "CZ", "placement": 5, "teams": 13, "url": "https://www.wbsceurope.org/en/events/2024-u-15-womens-softball-european-championship/teams/29235/players/451061" }
     ]
   }
 ]

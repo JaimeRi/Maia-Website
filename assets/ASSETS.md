@@ -15,7 +15,7 @@ Suggested filenames are only a convention.
 | Media Kit | [PHOTO 1] … [PHOTO 8] | 4:3 | media-1.jpg … media-8.jpg |
 | Media Kit | Player profile | PDF | public/downloads/maia-garcia-sacharow-recruiting-profile.pdf |
 | Media Kit | Photo pack | ZIP | public/downloads/maia-garcia-sacharow-photos.zip |
-| Footer | [INSTAGRAM] | profile URL | — |
+| Footer | Instagram (hidden until set) | profile URL | — |
 | Legal | [IMPRESSUM TEXT], [PRIVACY POLICY TEXT] | text | — |
 | SEO | [META DESCRIPTION], [OG IMAGE] 1200×630 | text / image | og.jpg |
 

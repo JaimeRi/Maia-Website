@@ -28,7 +28,7 @@
 | National Team | ~~photo and table~~ done.  Photo credit © Patrick Mohr confirmed. |
 | Game Highlights | ~~videos, titles~~ done (captions replace `[DATE]`). Spelling and the sacrifice fly opponent (Cologne Cardinals) confirmed 21 Dec. |
 | Media Kit | ~~photos~~ done (12 with credits; descriptions for screen readers in `media.json` → `gallery` were written by Claude, please check). `[PHOTO PACK ZIP]` (placeholder file in `public/downloads/`). **Recruiting profile PDF** (first draft 22 Dec, linked from the hero and here): fill in every `[…]` in `src/data/profile.json`, plus height and weight in `stats.json`, before the site goes public. The parent phone number is left out for now (Jaime, 28 Dec 2026) |
-| Footer | `[INSTAGRAM]` URL, `[YEAR]` |
+| Footer | `[YEAR]` (the Instagram link appears once `media.json` → `instagram` is set) |
 | Legal | `[IMPRESSUM TEXT]`, `[PRIVACY POLICY TEXT]` |
 | All images | `[ALT TEXT]` descriptions |
 | Languages | German and Spanish copy: every string marked `[DE TRANSLATION]` / `[ES TRANSLATION]` in `src/i18n/de.json` / `es.json` |

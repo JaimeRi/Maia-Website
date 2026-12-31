@@ -9,7 +9,7 @@ Rules from the client (Jaime):
 
 ## 1. Header (sticky)
 - Left: **Maia García Sacharow**
-- Menu: About · Skills · Bundesliga · National Team · Highlights · Media · Contact
+- Menu: Skills · About · Bundesliga · National Team · Highlights · Media · Contact
 - Language switcher: EN · DE · ES
 
 ## 2. Hero
@@ -108,5 +108,5 @@ Fields: Name · Email · Message · checkbox "I agree to the privacy policy" · 
 
 ## 10. Footer
 - Maia García Sacharow
-- Links: Impressum · Privacy Policy · [INSTAGRAM]
+- Links: Impressum · Privacy Policy (Instagram link to be added once there is an account)
 - Copyright: © [YEAR] Maia García Sacharow
