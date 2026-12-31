@@ -84,9 +84,9 @@ Title: **Game Highlights**
 - 12 items (title – caption – video):
   1. Caught Stealing – Europe Cup 2026 playing with the U22 German National Team against Italy – https://youtu.be/QJfwJ8hicT4
   2. Caught Stealing (third base) – Bundesliga game 2026 against the Hamburg Knights – https://youtu.be/7K57qKWIvhY (clip 6303–6333 s)
-  3. Band – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/JWQkuhY8h0E
+  3. Bunt – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/JWQkuhY8h0E
   4. Sacrifice fly – Bundesliga game 2026 against Cologne Cardinals – https://youtu.be/MWa7dCJYwKo
-  5. Home run triple – Bundesliga game 2026 against the Wesseling Vermins – https://youtu.be/_SLxGxfh8m0 (clip 11489–11526 s)
+  5. Three-run home run – Bundesliga game 2026 against the Wesseling Vermins – https://youtu.be/_SLxGxfh8m0 (clip 11489–11526 s)
   6. Grand Slam – Bundesliga game 2026 against the Wesseling Vermins – https://youtu.be/_SLxGxfh8m0 (clip 16383–16421 s)
   7. Double – Europe Cup 2026 playing with the U22 German National Team against Ireland – https://youtu.be/tbDKqnbTl3c
   8. Double 1 RBI – Europe Cup 2026 playing with the U22 German National Team against Italy – https://youtu.be/y62D9_U_rco
