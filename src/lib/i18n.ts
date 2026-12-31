@@ -27,4 +27,4 @@ export function pagePath(lang: Lang, page: '' | 'impressum' | 'privacy'): string
 }
 
 /** Section ids, in menu order (the page itself shows Skills before About). */
-export const menuOrder = ['about', 'skills', 'stats', 'career', 'national', 'highlights', 'coaches', 'media', 'contact'] as const;
+export const menuOrder = ['about', 'skills', 'stats', 'national', 'highlights', 'media', 'contact'] as const;

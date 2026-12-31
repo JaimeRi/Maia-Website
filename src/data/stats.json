@@ -1,37 +1,122 @@
 {
   "_comment": "All stats in one place. Update the values each season. Labels live in src/i18n/<lang>.json under statLabels.",
   "skills": [
-    { "key": "batsThrows", "value": "R/R" },
-    { "key": "popTime", "value": "1.73 s", "accent": true },
-    { "key": "throwingSpeed", "value": "70 mph", "accent": true },
-    { "key": "dash60", "value": "7,9 sec", "accent": true },
-    { "key": "height", "value": "[HEIGHT]" },
-    { "key": "weight", "value": "[WEIGHT]" },
-    { "key": "birthGraduation", "value": "2009 / 2028" },
-    { "key": "teams", "value": "Untouchables" }
+    {
+      "key": "batsThrows",
+      "value": "R/R"
+    },
+    {
+      "key": "throwingSpeed",
+      "value": "70 mph",
+      "accent": true
+    },
+    {
+      "key": "popTime",
+      "value": "1.73 s",
+      "accent": true
+    },
+    {
+      "key": "exitVelocity",
+      "value": "61 mph",
+      "accent": true
+    },
+    {
+      "key": "homeToFirst",
+      "value": "3.26 s",
+      "accent": true
+    },
+    {
+      "key": "dash60",
+      "value": "7.9 s",
+      "accent": true
+    },
+    {
+      "key": "height",
+      "value": "1.65 m"
+    },
+    {
+      "key": "weight",
+      "value": "60 kg"
+    },
+    {
+      "key": "birthGraduation",
+      "value": "2009 / 2028"
+    },
+    {
+      "key": "team",
+      "value": "Untouchables Paderborn"
+    }
   ],
   "bundesliga": {
     "offenseHighlights": [
-      { "key": "avg", "value": ".415" },
-      { "key": "obp", "value": ".506" },
-      { "key": "ops", "value": "1.199" },
-      { "key": "stolenBases", "value": "15" }
+      {
+        "key": "avg",
+        "value": ".415"
+      },
+      {
+        "key": "obp",
+        "value": ".506"
+      },
+      {
+        "key": "ops",
+        "value": "1.199"
+      },
+      {
+        "key": "stolenBases",
+        "value": "15"
+      }
     ],
     "offense": [
-      { "key": "runs", "value": "30" },
-      { "key": "hits", "value": "27" },
-      { "key": "rbi", "value": "16" },
-      { "key": "homeRuns", "value": "2" },
-      { "key": "doubles", "value": "8" },
-      { "key": "triples", "value": "2" },
-      { "key": "slg", "value": ".692" }
+      {
+        "key": "runs",
+        "value": "30"
+      },
+      {
+        "key": "hits",
+        "value": "27"
+      },
+      {
+        "key": "rbi",
+        "value": "16"
+      },
+      {
+        "key": "homeRuns",
+        "value": "2"
+      },
+      {
+        "key": "doubles",
+        "value": "8"
+      },
+      {
+        "key": "triples",
+        "value": "2"
+      },
+      {
+        "key": "slg",
+        "value": ".692"
+      }
     ],
     "defense": [
-      { "key": "fielding", "value": ".993" },
-      { "key": "passedBalls", "value": "3" },
-      { "key": "runnersCaught", "value": "8" },
-      { "key": "stolenBasesAllowed", "value": "20" },
-      { "key": "caughtStealingRate", "value": "29%" }
+      {
+        "key": "fielding",
+        "value": ".993"
+      },
+      {
+        "key": "passedBalls",
+        "value": "3"
+      },
+      {
+        "key": "runnersCaught",
+        "value": "8"
+      },
+      {
+        "key": "stolenBasesAllowed",
+        "value": "20"
+      },
+      {
+        "key": "caughtStealingRate",
+        "value": "29%"
+      }
     ]
   }
 }

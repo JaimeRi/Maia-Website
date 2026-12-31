@@ -24,10 +24,9 @@
 | Hero | ~~2 logos~~ added 21 Dec (hero photo added 18 Dec: `src/assets/hero.jpg`) |
 | Skills | `[HEIGHT]`, `[WEIGHT]` |
 | Bundesliga 2026 | ~~`[STATS CHART]`~~ done: interactive chart from Jaime's file |
-| Career | ~~6 logos + links~~ added 21 Dec (`src/assets/logos/`). **Ravens**: their site is under construction (Jaime, 21 Dec 2026); the logo in use comes from bsvbb.de, check logo and link again once their site is up |
+| About | **Ravens link** https://softball-ravens.de/ did not open in Dec 2026 (their site is under construction); check before going live |
 | National Team | ~~photo and table~~ done.  Photo credit © Patrick Mohr confirmed. |
 | Game Highlights | ~~videos, titles~~ done (captions replace `[DATE]`). Spelling and the sacrifice fly opponent (Cologne Cardinals) confirmed 21 Dec. |
-| Coaches | `[COACH PHOTO 1–3]`, 3 quotes, 3 × `[NAME]` |
 | Media Kit | ~~photos~~ done (12 with credits; descriptions for screen readers in `media.json` → `gallery` were written by Claude, please check). `[PHOTO PACK ZIP]` (placeholder file in `public/downloads/`). **Recruiting profile PDF** (first draft 22 Dec, linked from the hero and here): fill in every `[…]` in `src/data/profile.json`, plus height and weight in `stats.json`, before the site goes public. The parent phone number is left out for now (Jaime, 28 Dec 2026) |
 | Footer | `[INSTAGRAM]` URL, `[YEAR]` |
 | Legal | `[IMPRESSUM TEXT]`, `[PRIVACY POLICY TEXT]` |

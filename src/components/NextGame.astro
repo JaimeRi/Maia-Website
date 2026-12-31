@@ -1,0 +1,91 @@
+---
+/**
+ * "Matchday" banner. Games live in src/data/next-games.json (dates and times in Europe/Berlin).
+ * The next game is shown until the end of its game day; with no game left the banner is hidden.
+ * The page is static, so a small script repeats that check in the visitor's browser.
+ */
+import { Image } from 'astro:assets';
+import { findAsset } from '../lib/assets';
+import { t, type Lang } from '../lib/i18n';
+import games from '../data/next-games.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const n = d.nextGame;
+
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+const upcoming = [...games].sort((a, b) => a.date.localeCompare(b.date)).filter((g) => g.date >= today);
+
+const longDate = (iso: string) => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(new Date(`${iso}T12:00:00Z`));
+  const get = (type: string) => parts.find((p) => p.type === type)!.value;
+  return `${get('weekday')}, ${get('day')} ${get('month')} ${get('year')}`;
+};
+---
+{upcoming.map((g, i) => (
+  <article class="next" data-game={g.date} hidden={i > 0}>
+    <p class="next__label">{n.label} · {g.competition}</p>
+    <h3 class="visually-hidden">{g.home.name} {n.versus} {g.away.name}</h3>
+    <div class="next__teams">
+      {[g.home, g.away].map((team: { name: string; logo: string; lightPanel?: boolean }, side) => (
+        <>
+          {side === 1 && <span class="next__vs display" aria-hidden="true">VS</span>}
+          <div class="next__team">
+            <span class:list={['next__logo', team.lightPanel && 'next__logo--light']}>
+              <Image src={findAsset(team.logo)!} alt="" width={340} />
+            </span>
+            <span class="next__name" aria-hidden="true">{team.name}</span>
+          </div>
+        </>
+      ))}
+    </div>
+    <div class="next__foot">
+      <div>
+        <p class="next__when"><time datetime={g.date}>{longDate(g.date)}</time>, {g.times.join(` ${n.and} `)}{g.times.length === 2 ? ` (${n.doubleheader})` : ''}</p>
+        <p class="next__place">{g.place}</p>
+      </div>
+      <a class="btn btn--primary" href={g.watchUrl} target="_blank" rel="noopener">{n.watch}</a>
+    </div>
+  </article>
+))}
+
+<style>
+  .next {
+    padding: 22px 18px 24px;
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+    box-shadow: 0 0 0 1px var(--color-steel);
+    text-align: center;
+  }
+  .next[hidden] { display: none; }
+  .next__label { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-text-muted); }
+  .next__teams { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 20px; }
+  .next__team { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .next__logo { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 190px; height: 78px; }
+  .next__logo--light { background: #fff; border-radius: 14px; padding: 8px 10px; }
+  .next__logo :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .next__name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .next__vs { font-size: 24px; font-weight: 700; color: var(--color-text-faint); }
+  .next__foot { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--color-steel); }
+  .next__when { font-weight: 600; line-height: 1.4; }
+  .next__place { margin-top: 4px; font-size: 14px; color: var(--color-text-muted); }
+
+  @media (min-width: 768px) {
+    .next { padding: 32px 40px; }
+    .next__teams { gap: 40px; margin-top: 26px; }
+    .next__logo { max-width: 220px; height: 112px; }
+    .next__name { font-size: 17px; }
+    .next__vs { font-size: 40px; }
+    .next__foot { flex-direction: row; justify-content: space-between; text-align: left; margin-top: 28px; padding-top: 24px; }
+    .next__foot .btn { flex: none; }
+  }
+</style>
+
+<script>
+  const games = [...document.querySelectorAll<HTMLElement>('[data-game]')];
+  if (games.length) {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+    const next = games.find((g) => g.dataset.game! >= today);
+    games.forEach((g) => { g.hidden = g !== next; });
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import Media from '../components/Media.astro';
+import NextGame from '../components/NextGame.astro';
 import StatsChart from '../components/StatsChart.astro';
 import { t, type Lang } from '../lib/i18n';
 import stats from '../data/stats.json';
@@ -10,7 +11,14 @@ const d = t(Astro.props.lang);
 const label = (key: string) => d.statLabels[key as keyof typeof d.statLabels];
 const b = stats.bundesliga;
 ---
-<section id="stats" class="band" aria-labelledby="stats-title">
+<section id="stats" aria-labelledby="stats-title">
+  <div class="container matchday">
+    <h2 id="stats-title" class="section-title">{d.bundesliga.sectionTitle}</h2>
+    <NextGame lang={Astro.props.lang} />
+    <p class="source-line matchday__schedule"><a href={media.officialScheduleUrl} target="_blank" rel="noopener">{d.bundesliga.schedule}</a></p>
+  </div>
+
+<div class="band">
   <!-- Portrait photo, Maia stands about 26–58% across (centre ~42%), head ~18% and feet ~88% down.
        It is placed so she stands in the empty middle column, with the cards left and right of her (desktop)
        or below her (phone). Edges fade into the black band. -->
@@ -28,13 +36,13 @@ const b = stats.bundesliga;
 
   <div class="container band__inner">
     <header class="band__head">
-      <h2 id="stats-title" class="band__title">{d.bundesliga.title}</h2>
+      <h3 class="band__title">{d.bundesliga.title}</h3>
       <p class="band__subtitle">{d.bundesliga.subtitle}</p>
     </header>
 
     <div class="band__grid">
       <div class="band__col band__col--offense">
-        <h3 class="band__group">{d.bundesliga.offense}</h3>
+        <h4 class="band__group">{d.bundesliga.offense}</h4>
         <dl class="cards-xl">
           {b.offenseHighlights.map((s) => (
             <div class="card card--xl">
@@ -54,7 +62,7 @@ const b = stats.bundesliga;
       </div>
       <div class="band__spacer" aria-hidden="true"></div>
       <div class="band__col band__col--defense">
-        <h3 class="band__group band__group--right">{d.bundesliga.defense}</h3>
+        <h4 class="band__group band__group--right">{d.bundesliga.defense}</h4>
         <dl class="cards-wide">
           {b.defense.map((s) => (
             <div class="card card--wide">
@@ -74,7 +82,7 @@ const b = stats.bundesliga;
       </p>
     </div>
   )}
-</section>
+</div>
 
 <div class="container stats-after">
   <p class="source-line">{d.bundesliga.officialStats} <a href={media.officialStatsUrl}>{d.bundesliga.officialStatsLink}</a></p>
@@ -84,8 +92,11 @@ const b = stats.bundesliga;
   </div>
   <p class="source-line">{d.bundesliga.officialStats} <a href={media.officialStatsUrl}>{d.bundesliga.officialStatsLink}</a></p>
 </div>
+</section>
 
 <style>
+  .matchday { padding-top: var(--pad-top); text-align: center; }
+  .matchday__schedule { margin-top: 18px; }
   .band {
     --pw: min(115vw, 560px);   /* photo width on phone/tablet */
     position: relative;
@@ -144,7 +155,8 @@ const b = stats.bundesliga;
   .band__head { text-align: center; }
   .band__title {
     font-family: var(--font-display);
-    font-size: 44px;
+    margin: 0;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -1px;
@@ -199,7 +211,7 @@ const b = stats.bundesliga;
   .card--wide dd { font-size: 48px; font-weight: 700; letter-spacing: -1px; }
 
   @media (min-width: 768px) {
-    .band__title { font-size: 64px; }
+    .band__title { font-size: 36px; }
     .band__subtitle { font-size: 19px; }
     .band__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
     .band__spacer { grid-column: 1 / -1; }
@@ -209,7 +221,7 @@ const b = stats.bundesliga;
     .band { min-height: 863px; }
     /* Photo runs from below the title to the bottom of the band; her full height shows in the middle column. */
     .band__photo, .band__credit-frame {
-      top: 140px;
+      top: 104px;
       bottom: 0;
       left: 50%;
       right: auto;
@@ -228,9 +240,9 @@ const b = stats.bundesliga;
     }
     /* Desktop: bottom of the photo, right of her feet. */
     .band__credit { top: auto; bottom: 20px; right: 8%; }
-    .band__inner { padding: 80px 0 96px; }
+    .band__inner { padding: 64px 0 96px; }
     .band__head { margin-bottom: 48px; }
-    .band__title { font-size: var(--text-band-title); letter-spacing: -1.6px; }
+    .band__title { font-size: 44px; }
     .band__subtitle { margin-top: 10px; font-size: 21px; }
     .band__grid { grid-template-columns: minmax(0, 400px) minmax(220px, 1fr) minmax(0, 400px); gap: 24px; align-items: start; }
     .band__grid > * { order: 0 !important; }

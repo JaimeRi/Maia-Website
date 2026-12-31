@@ -3,6 +3,7 @@ import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
 import { t, type Lang } from '../lib/i18n';
 import media from '../data/media.json';
+import { FLAGS } from '../lib/flags';
 // Tournament stats come straight from the CSV (one row per tournament). Edit the CSV to update the table.
 import csv from '../data/national-team.csv?raw';
 
@@ -47,12 +48,6 @@ const statCols = header.filter((h) => !['Tournament', 'Year', 'Host'].includes(h
 const offenseCols = statCols.filter((h) => !defenseCols.includes(h));
 const fieldCols = statCols.filter((h) => defenseCols.includes(h));
 const keyCols = ['AVG', 'SLG', 'OPS'];
-// Host-country flags (simple SVGs, 3:2). Add a country here if a new host appears in the CSV's "Host" column.
-const FLAGS: Record<string, string> = {
-  CZ: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#fff" d="M0 0h3v1H0z"/><path fill="#d7141a" d="M0 1h3v1H0z"/><path fill="#11457e" d="M0 0l1.5 1L0 2z"/></svg>',
-  ES: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>',
-  FR: '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#002395" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ed2939" d="M2 0h1v2H2z"/></svg>',
-};
 const countryName = (code: string) => n.countries[code.trim() as keyof typeof n.countries] ?? code;
 // Rates are shown like the Bundesliga cards: .368 instead of 0.368.
 const fmt = (v: string) => v.trim().replace(/^0(?=\.\d)/, '');

@@ -1,25 +1,54 @@
 ---
+import { Image } from 'astro:assets';
 import Media from '../components/Media.astro';
+import Milestones from '../components/Milestones.astro';
+import { findAsset } from '../lib/assets';
 import { t, type Lang } from '../lib/i18n';
 import media from '../data/media.json';
 
 interface Props { lang: Lang }
 const d = t(Astro.props.lang);
+// tile: "dark" = black tile for a light-coloured logo; the others get a white one.
+type ClubLogo = { name: string; src: string; url: string; tile?: 'dark' };
+const federation = findAsset('logos/dbv.svg')!;
 ---
 <section id="about" class="section about" aria-labelledby="about-title">
-  <div class="container about__grid">
-    <div>
-      <h2 id="about-title" class="about__label">{d.about.label}</h2>
-      <p class="about__text">{d.about.text}</p>
+  <div class="container">
+    <div class="about__grid">
+      <div>
+        <h2 id="about-title" class="about__label">{d.about.label}</h2>
+        <div class="about__text">
+          {d.about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <Media
+        src={media.about.src}
+        alt={media.about.alt}
+        label={d.about.photoLabel}
+        ratio="4 / 5"
+        sizes="(min-width: 1024px) 460px, 100vw"
+        class="about__photo"
+      />
     </div>
-    <Media
-      src={media.about.src}
-      alt={media.about.alt}
-      label={d.about.photoLabel}
-      ratio="4 / 5"
-      sizes="(min-width: 1024px) 460px, 100vw"
-      class="about__photo"
-    />
+
+    <ul class="about__logos">
+      {(media.clubLogos as ClubLogo[]).map((logo) => (
+        <li>
+          <a class:list={['club', `club--${logo.tile ?? 'light'}`]} href={logo.url} target="_blank" rel="noopener">
+            <Image src={findAsset(logo.src)!} alt={logo.name} height={192} />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="about__stats">
+      <span>{d.about.statsLine}</span>
+      <a href={media.careerStatsUrl} target="_blank" rel="noopener">
+        <Image src={federation} alt={d.about.federation} width={110} height={80} />
+      </a>
+    </p>
+
+    <Milestones lang={Astro.props.lang} />
   </div>
 </section>
 
@@ -33,20 +62,32 @@ const d = t(Astro.props.lang);
     font-weight: 600;
     color: var(--color-text-faint);
   }
-  .about__text {
-    font-family: var(--font-display);
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.38;
-    letter-spacing: -0.2px;
-  }
+  .about__text { font-size: 17px; line-height: 1.58; color: var(--color-text-soft); }
+  .about__text p + p { margin-top: 0.9em; }
+
+  /* One row; every logo is drawn at the same height. */
+  .about__logos { display: flex; justify-content: center; gap: 8px; margin: 36px 0 0; padding: 0; list-style: none; }
+  .about__logos li { min-width: 0; }
+  .club { display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 7px; border-radius: 12px; }
+  .club--light { background: #fff; }
+  .club--dark { background: #000; box-shadow: inset 0 0 0 1px var(--color-slate); }
+  .club :global(img) { height: 34px; width: auto; object-fit: contain; }
+
+  .about__stats { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 36px 0; text-align: center; font-size: 15px; color: var(--color-text-muted); }
+  .about__stats a { display: inline-flex; border-radius: 12px; }
+  .about__stats :global(img) { width: 110px; height: auto; }
+
   @media (min-width: 768px) {
     .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: center; }
+    .about__logos { gap: 16px; margin-top: 56px; }
+    .club { height: 96px; padding: 0 22px; border-radius: 16px; }
+    .club :global(img) { height: 60px; }
+    .about__stats { flex-direction: row; justify-content: center; gap: 24px; margin: 44px 0; }
   }
   @media (min-width: 1024px) {
     .about__grid { grid-template-columns: minmax(0, 1fr) 460px; gap: 64px; }
     .about__label { margin-bottom: 20px; font-size: 21px; letter-spacing: 0.2px; }
-    .about__text { font-size: var(--text-lead); line-height: 1.36; letter-spacing: -0.3px; }
+    .about__text { font-size: 19px; }
     .about :global(.about__photo) { --radius: var(--radius-card); }
   }
 </style>

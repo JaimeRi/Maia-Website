@@ -9,43 +9,58 @@ Rules from the client (Jaime):
 
 ## 1. Header (sticky)
 - Left: **Maia García Sacharow**
-- Menu: About · Skills · Stats · Career · National Team · Highlights · Coaches · Media · Contact
+- Menu: About · Skills · Bundesliga · National Team · Highlights · Media · Contact
 - Language switcher: EN · DE · ES
 
 ## 2. Hero
 - Background: [HERO IMAGE, 16:9] (player photo; slow zoom later)
 - Headline (2 lines): **Maia** / **García Sacharow** (all white)
-- Below headline: Catcher · Third base · Outfield
+- Below headline: Catcher
 - Buttons: "Watch skills video" (→ #skills) · "See stats" (→ #stats) · "Download recruiting profile" (→ PDF)
-- Right-hand text: "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
-- Logos (links):
-  - Untouchables → https://www.untouchables.eu/
-  - Sportinternat Paderborn → https://www.sportinternat-pb.de/
+- Right-hand text: "Catcher for the Untouchables Paderborn and the German National Teams U-18 and U-22"
 
 ## 3. Skills
 Title: **Skills**
 - [SKILLS VIDEO, 16:9] – routine and mechanics drills for scouts and sponsors
-- Stat cards (label → value):
+- Video centred, stat cards centred below (desktop 5 per row, phone 2). Cards 2–6 in the accent colour:
 
 | Label | Value |
 |---|---|
 | Bats / Throws | R/R |
-| Pop time | 1.73 s |
 | Throwing speed | 70 mph |
-| 60-yard dash | 7,9 sec |
-| Height | [HEIGHT] |
-| Weight | [WEIGHT] |
+| Pop time | 1.73 s |
+| Exit velocity | 61 mph |
+| Home to first | 3.26 s |
+| 60-yard dash | 7.9 s |
+| Height | 1.65 m |
+| Weight | 60 kg |
 | Birth year / Graduation year | 2009 / 2028 |
-| Teams | Untouchables |
-
-Pop time, Throwing speed and 60-yard dash values are shown in the accent colour.
+| Team | Untouchables Paderborn |
 
 ## 4. About
-Label: About
-- Text: "Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 12th grade and live at the sports boarding school in Paderborn."
-- Image: [ABOUT PHOTO] (portrait 4:5, right of the text on desktop, below it on phone)
+Label: About. Order: text and photo, club logos, official stats link, Honors and Milestones.
 
-## 5. Bundesliga 2026 (anchor #stats)
+I started playing baseball at 12, and although I loved to catch from the beginning, I'll admit my pitching wasn't bad either. I played with the Berlin Wizards until I was 15. Then softball caught me, and I became the catcher for the Berlin Ravens in the local league.
+
+At 14, I was called up to the German National Team for the first time. I played my first European Championship, the U15.
+
+Then the Ravens moved up to the Bundesliga, and in 2025, at 15, I made my debut in Germany's top league.
+
+That same year I left Berlin for Paderborn. I now live at the sports boarding school and play for the Untouchables, where I played my second Bundesliga season in 2026.
+
+My days are a mix of school (Gymnasium Schloss Neuhaus, 12th grade), daily training at the sport facilities, and games on the weekends.
+
+Along the way, I've represented Germany at European Championships with both the U18 and the U22 National Teams.
+
+- Logos (links): Berlin Wizards · Berlin Ravens · Untouchables Paderborn · Sportinternat Paderborn
+- "Here you can check all career stats as part of the German Baseball and Softball Federation:" + federation logo → https://www.baseball-softball.de/spielbetrieb/statistik-person/?bsm_category=offense&bsm_person=84996
+- Honors and Milestones (collapsed): entries in `src/data/milestones.json`, wording in `src/i18n/en.json`
+
+## 5. German Softball Bundesliga (anchor #stats, menu "Bundesliga")
+- Next game banner: games in `src/data/next-games.json`
+- "The complete schedule for the Bundesliga 2027 regular season can be seen here" → https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/spielplan-ergebnisse/?bsm_league=6494
+
+### Subsection: Bundesliga 2026
 - Background: [BACKGROUND IMAGE] – the player stands in the middle of the photo
 - Title: **Bundesliga 2026**
 - Subtitle: 20 games in regular season
@@ -57,21 +72,14 @@ Label: About
   (link text used in mockup: "baseball-softball.de › Softball Bundesliga Nord")
 - [STATS CHART] (70% width centred on desktop, full width on phone), then the same "Official stats:" link again
 
-## 6. Career
-Title: **Career**
-- Text: "Before joining the Untouchables, Maia played her first Bundesliga season with the Berlin Ravens in 2025. In Berlin she also played for the Ravens in the Verbandsliga, the Juniorenliga and the national club competition (Deutschlandpokal), and represented Berlin/Brandenburg at several Länderpokal tournaments. She started out with the Berlin Wizards baseball team in the Jugend and Junioren leagues. Since moving to Paderborn she has also played for the Wesseling Vermins junior team and represented North Rhine-Westphalia at the most recent U19 Länderpokal."
-- Small line: "All career stats:" + link text "German Baseball and Softball Federation" → https://www.baseball-softball.de/spielbetrieb/statistik-person/?bsm_category=offense&bsm_person=84996
-- Logo row (each a link, opens in a new tab), in this order:
-  Wizards (https://www.berlin-wizards.de/) · Ravens (https://softball-ravens.de/) · BSV Berlin/Brandenburg (https://bsvbb.de/) · Untouchables (https://www.untouchables.eu/) · BSV NRW (https://www.bsvnrw.de/) · Vermins (https://www.vermins.de/)
-
-## 7. German National Team (anchor #national)
+## 6. German National Team (anchor #national)
 Title: **German National Team**
 - One photo (no slider): [PHOTO – national team uniform], portrait 4:5 on desktop, 16:9 on phone
 - Caption: "Photo: © Patrick Mohr" – "© Patrick Mohr" links to https://www.instagram.com/bypatrickmohr/
 - Table [NATIONAL TEAM TOURNAMENTS], columns: Year · Team (U18/U22) · Tournament · Result · [KEY STATS]
   Rows: [YEAR] · [TEAM] · [TOURNAMENT] · [RESULT] · [KEY STATS] (number of rows to be supplied)
 
-## 8. Game Highlights (anchor #highlights)
+## 7. Game Highlights (anchor #highlights)
 Title: **Game Highlights**
 - 12 items (title – caption – video):
   1. Caught Stealing – Europe Cup 2026 playing with the U22 German National Team against Italy – https://youtu.be/QJfwJ8hicT4
@@ -88,24 +96,17 @@ Title: **Game Highlights**
   12. Inside-the-park home run – Europe Cup 2024 playing with the U15 German National Team against Croatia – https://youtu.be/nQW1eCBSZiE
 - Button: "Show all highlights" (UI label when expanded: "Show fewer")
 
-## 9. Coaches (anchor #coaches) – replaces the former "My Story" section
-Title: **Coaches**
-Three cards, in this order:
-1. [COACH PHOTO 1] · [QUOTE – SPORT DIRECTOR ABOUT MAIA] · [NAME] · Sport Director, Sportinternat Paderborn
-2. [COACH PHOTO 2] · [QUOTE – NATIONAL TEAM U15/U18 COACH ABOUT MAIA] · [NAME] · Coach, German National Team U15/U18
-3. [COACH PHOTO 3] · [QUOTE – NATIONAL TEAM U22 COACH ABOUT MAIA] · [NAME] · Coach, German National Team U22
-
-## 10. Media Kit (anchor #media)
+## 8. Media Kit (anchor #media)
 Title: **Media Kit**
 - Gallery: 12 competition photos (4:3), each with its credit: 1–6 Photo: © Patrick Mohr · 7–8 Photo: © Adam Kazmierczak · 9–12 Photo: © Jaime García
 - Button: "Download recruiting profile (PDF)" → same PDF as in the hero
 - Button: "Download photo pack" → [PHOTO PACK ZIP]
 
-## 11. Contact (anchor #contact)
+## 9. Contact (anchor #contact)
 Title: **Contact**
 Fields: Name · Email · Message · checkbox "I agree to the privacy policy" · button "Send"
 
-## 12. Footer
+## 10. Footer
 - Maia García Sacharow
 - Links: Impressum · Privacy Policy · [INSTAGRAM]
 - Copyright: © [YEAR] Maia García Sacharow

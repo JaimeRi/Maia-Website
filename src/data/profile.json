@@ -4,41 +4,99 @@
   "skillsVideo": "https://youtube.com/shorts/K7AVGoI8BEA",
   "status": "[STATUS, E.G. UNCOMMITTED]",
   "rail": [
-    { "label": "Jersey number", "value": "[NO.]" },
-    { "label": "Nationality", "value": "German / Colombian" }
-  ],
-  "extraMetrics": [
-    { "label": "Exit velocity", "value": "[MPH]" },
-    { "label": "Home to first", "value": "[SEC]" }
+    {
+      "label": "Jersey number",
+      "value": "[NO.]"
+    },
+    {
+      "label": "Nationality",
+      "value": "German / Colombian"
+    }
   ],
   "metricsNote": "[MEASURED: DATE, BY WHOM]",
   "season2025": "[2025 STATS: G · AVG · OPS · RBI · SB]",
   "academics": [
-    { "label": "School", "value": "12th grade, Gymnasium Schloß Neuhaus" },
-    { "label": "Boarding", "value": "Sportinternat Paderborn" },
-    { "label": "Grade average", "value": "[GPA / GERMAN AVERAGE]" },
-    { "label": "Languages", "value": "German and Spanish (first languages), English, French" },
-    { "label": "English test", "value": "[TOEFL / IELTS / DUOLINGO SCORE]" },
-    { "label": "Field of study", "value": "[INTENDED MAJOR]" },
-    { "label": "NCAA eligibility", "value": "[ELIGIBILITY CENTER ID]" }
+    {
+      "label": "School",
+      "value": "12th grade, Gymnasium Schloß Neuhaus"
+    },
+    {
+      "label": "Boarding",
+      "value": "Sportinternat Paderborn"
+    },
+    {
+      "label": "Grade average",
+      "value": "[GPA / GERMAN AVERAGE]"
+    },
+    {
+      "label": "Languages",
+      "value": "German and Spanish (first languages), English, French"
+    },
+    {
+      "label": "English test",
+      "value": "[TOEFL / IELTS / DUOLINGO SCORE]"
+    },
+    {
+      "label": "Field of study",
+      "value": "[INTENDED MAJOR]"
+    },
+    {
+      "label": "NCAA eligibility",
+      "value": "[ELIGIBILITY CENTER ID]"
+    }
   ],
   "path": [
-    { "when": "Age 11", "what": "Starts baseball, Berlin Wizards" },
-    { "when": "Age 13", "what": "Starts softball" },
-    { "when": "2025", "what": "First Bundesliga season, Berlin Ravens" },
-    { "when": "2026", "what": "Untouchables Paderborn, Germany U18 & U22" }
+    {
+      "when": "Age 11",
+      "what": "Starts baseball, Berlin Wizards"
+    },
+    {
+      "when": "Age 13",
+      "what": "Starts softball"
+    },
+    {
+      "when": "2025",
+      "what": "First Bundesliga season, Berlin Ravens"
+    },
+    {
+      "when": "2026",
+      "what": "Untouchables Paderborn, Germany U18 & U22"
+    }
   ],
   "alsoPlayed": "Also: Wesseling Vermins junior team, Länderpokal for Berlin/Brandenburg and North Rhine-Westphalia, Deutschlandpokal.",
-  "honours": "[AWARDS AND TEAM TITLES]",
+  "honours": "Honors 2026: MVP, U18 German Bundesliga Draft · MIP (Most Improved Player), Untouchables · Second place, Länderpokal U19 with NRW.",
   "references": [
-    { "role": "Sport Director, Sportinternat Paderborn", "value": "[NAME, EMAIL]" },
-    { "role": "Coach, German National Team U22", "value": "[NAME, EMAIL]" }
+    {
+      "name": "Alper Bozkurt",
+      "role": "Sport Director, Sportinternat Paderborn",
+      "email": "a.bozkurt@untouchables.eu"
+    },
+    {
+      "name": "Udo Dehmel",
+      "role": "Head Coach, German National Team U22 Women",
+      "email": "u.dehmel@bsvnrw.de"
+    }
   ],
   "contact": [
-    { "label": "Email", "value": "jrgarcia.marquez@gmail.com", "href": "mailto:jrgarcia.marquez@gmail.com" },
-    { "label": "Parent", "value": "Jaime García" },
-    { "label": "Website", "value": "[WEBSITE ADDRESS]" },
-    { "label": "Instagram", "value": "[INSTAGRAM]" }
+    {
+      "label": "Email",
+      "value": "jrgarcia.marquez@gmail.com",
+      "href": "mailto:jrgarcia.marquez@gmail.com"
+    },
+    {
+      "label": "Parent",
+      "value": "Jaime García"
+    },
+    {
+      "label": "Website",
+      "value": "[WEBSITE ADDRESS]"
+    },
+    {
+      "label": "Instagram",
+      "value": "[INSTAGRAM]"
+    }
   ],
-  "asOf": "December 2026"
+  "asOf": "December 2026",
+  "roles": "Catcher · Third base · Outfield",
+  "lead": "Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
 }

@@ -10,7 +10,6 @@ const b64 = (p) => readFileSync(resolve(root, p)).toString('base64');
 const p = JSON.parse(read('src/data/profile.json'));
 const stats = JSON.parse(read('src/data/stats.json'));
 const media = JSON.parse(read('src/data/media.json'));
-const copy = JSON.parse(read('src/i18n/en.json'));
 const out = resolve(root, 'public' + media.downloads.profile);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -90,7 +89,7 @@ h2{font:700 13.5pt/1.1 "Inter Tight";letter-spacing:-.015em;color:#000}
 .note{margin-top:2.2mm;font-size:7.6pt;color:#424245}
 table{width:100%;border-collapse:collapse;margin-top:1.6mm;font-variant-numeric:tabular-nums}
 th{font-size:7pt;font-weight:500;color:#5a5a5f;text-align:right;padding:.6mm 0}
-td{text-align:right;padding:1.15mm 0;border-top:.25mm solid #d2d2d7;font-size:8pt}
+td{text-align:right;padding:.9mm 0;border-top:.25mm solid #d2d2d7;font-size:8pt}
 th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}
 td.k{font-weight:600}
 .path{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm;position:relative;list-style:none}
@@ -112,7 +111,7 @@ footer{border-top:.25mm solid #d2d2d7;padding-top:2mm;font-size:6.8pt;color:#5a5
   <p class="credit">${esc(p.photoCredit)}</p>
   <div class="metrics">
     ${metric('Pop time', sk('popTime'))}${metric('Throwing speed', sk('throwingSpeed'))}${metric('60-yard dash', sk('dash60'))}
-    <div class="pair">${p.extraMetrics.map((m) => metric(m.label, m.value)).join('')}</div>
+    <div class="pair">${metric('Exit velocity', sk('exitVelocity'))}${metric('Home to first', sk('homeToFirst'))}</div>
     <p style="margin:0 0 2.4mm">${tx(p.metricsNote)}</p>
   </div>
   <dl>
@@ -125,8 +124,8 @@ footer{border-top:.25mm solid #d2d2d7;padding-top:2mm;font-size:6.8pt;color:#5a5
 <main class="sheet">
   <header>
     <h1>Maia<br>García Sacharow</h1>
-    <p class="roles">${esc(copy.hero.roles)}</p>
-    <p class="lead">${esc(copy.hero.text)}</p>
+    <p class="roles">${esc(p.roles)}</p>
+    <p class="lead">${esc(p.lead)}</p>
     <p class="class"><strong>Graduation year ${esc(sk('birthGraduation').split(' / ')[1])}</strong>${tx(p.status)}</p>
   </header>
   <section>
@@ -153,7 +152,7 @@ footer{border-top:.25mm solid #d2d2d7;padding-top:2mm;font-size:6.8pt;color:#5a5
   </div>
   <section>
     <div class="head"><h2>References</h2></div>
-    <div class="refs">${p.references.map((r) => `<div>${tx(r.value)}<br>${esc(r.role)}</div>`).join('')}</div>
+    <div class="refs">${p.references.map((r) => `<div><b>${esc(r.name)}</b><br>${esc(r.role)}<br>${link('mailto:' + r.email, r.email)}</div>`).join('')}</div>
   </section>
   <footer><span>Official stats: ${link(media.officialStatsUrl, 'Bundesliga Nord')} · ${link(media.careerStatsUrl, 'Career')} · ${link(media.nationalStatsUrl, 'WBSC Europe')}</span><span>${esc(p.asOf)}</span></footer>
 </main></body></html>`;

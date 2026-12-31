@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2027-04-10",
+    "times": ["13:00", "15:30"],
+    "competition": "Bundesliga Nord 2027",
+    "home": { "name": "Untouchables Paderborn", "logo": "logos/untouchables.png", "lightPanel": true },
+    "away": { "name": "Berlin Challengers", "logo": "logos/berlin-challengers-white.png" },
+    "place": "Ahorn-Ballpark, Paderborn",
+    "watchUrl": "https://www.youtube.com/@untouchablespaderborn"
+  }
+]

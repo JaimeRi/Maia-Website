@@ -28,70 +28,6 @@
     "_note": "YouTube Short (vertical, 9:16): https://youtube.com/shorts/K7AVGoI8BEA. 'poster' = a 9:16 still in src/assets/.",
     "posterAlt": "Maia in a batting stance at a tee"
   },
-  "heroLogos": [
-    {
-      "name": "Untouchables Paderborn",
-      "label": "[LOGO UNTOUCHABLES]",
-      "src": "logos/untouchables.png",
-      "url": "https://www.untouchables.eu/"
-    },
-    {
-      "name": "Sportinternat Paderborn",
-      "label": "[LOGO SPORTINTERNAT PADERBORN]",
-      "src": "logos/sportinternat-paderborn.png",
-      "url": "https://www.sportinternat-pb.de/"
-    }
-  ],
-  "careerLogos": [
-    {
-      "name": "Berlin Wizards",
-      "label": "[LOGO BERLIN WIZARDS]",
-      "src": "logos/berlin-wizards.png",
-      "url": "https://www.berlin-wizards.de/",
-      "tile": "dark"
-    },
-    {
-      "name": "Berlin Ravens",
-      "label": "[LOGO BERLIN RAVENS]",
-      "src": "logos/berlin-ravens.png",
-      "url": "https://softball-ravens.de/"
-    },
-    {
-      "name": "Baseball und Softball Verband Berlin/Brandenburg",
-      "label": "[LOGO BSV BERLIN/BRANDENBURG]",
-      "src": "logos/bsv-berlin-brandenburg.png",
-      "url": "https://bsvbb.de/"
-    },
-    {
-      "name": "Untouchables",
-      "label": "[LOGO UNTOUCHABLES]",
-      "src": "logos/untouchables.png",
-      "url": "https://www.untouchables.eu/"
-    },
-    {
-      "name": "Baseball und Softball Verband NRW",
-      "label": "[LOGO BSV NRW]",
-      "src": "logos/bsv-nrw.png",
-      "url": "https://www.bsvnrw.de/"
-    },
-    {
-      "name": "Wesseling Vermins",
-      "label": "[LOGO WESSELING VERMINS]",
-      "src": "logos/wesseling-vermins.png",
-      "url": "https://www.vermins.de/"
-    }
-  ],
-  "coaches": [
-    {
-      "src": ""
-    },
-    {
-      "src": ""
-    },
-    {
-      "src": ""
-    }
-  ],
   "gallery": [
     {
       "src": "gallery/2026-07-25_ger-aut-65.jpg",
@@ -176,5 +112,29 @@
       "name": "© Jaime García",
       "url": ""
     }
-  }
+  },
+  "clubLogos": [
+    {
+      "name": "Berlin Wizards",
+      "src": "logos/berlin-wizards.png",
+      "url": "https://www.berlin-wizards.de/",
+      "tile": "dark"
+    },
+    {
+      "name": "Berlin Ravens",
+      "src": "logos/berlin-ravens.png",
+      "url": "https://softball-ravens.de/"
+    },
+    {
+      "name": "Untouchables Paderborn",
+      "src": "logos/untouchables.png",
+      "url": "https://www.untouchables.eu/"
+    },
+    {
+      "name": "Sportinternat Paderborn",
+      "src": "logos/sportinternat-paderborn.png",
+      "url": "https://www.sportinternat-pb.de/"
+    }
+  ],
+  "officialScheduleUrl": "https://www.baseball-softball.de/spielbetrieb/softball-bundesliga/spielplan-ergebnisse/?bsm_league=6494"
 }

@@ -59,8 +59,10 @@ Anything still in `[BRACKETS]` is a placeholder and shows as a grey box or brack
 - **Images**: copy the file into `src/assets/` and write its file name into the matching `src` in `src/data/media.json`, e.g.
   `"hero": { "src": "hero.jpg" }`. Astro makes AVIF/WebP versions and sizes automatically. A wrong file name stops the build with a clear error.
   Suggested names and sizes are in `assets/ASSETS.md`.
-- **Alt text**: write a short description in the `alt` next to each `src` in `media.json` (currently `[ALT TEXT]`). Coach photos use the coach's name.
-- **Logos**: set `src` (SVG preferred) and `url` per logo in `media.json` → `heroLogos` / `careerLogos`. Logos without a `url` are shown but not linked. Career logos sit on a white tile; `"tile": "dark"` gives a black one.
+- **Alt text**: write a short description in the `alt` next to each `src` in `media.json` (currently `[ALT TEXT]`).
+- **Logos**: club logos in the About section are `media.json` → `clubLogos` (`"tile": "dark"` gives a black tile).
+- **Next game banner**: `src/data/next-games.json` (date and times in Europe/Berlin). The next game shows until the end of its day; with none left the banner is hidden.
+- **Honors and Milestones**: `src/data/milestones.json`, wording in `src/i18n/*.json` → `about.milestones`.
 - **Videos** (skills video in `media.json` → `skillsVideo`, highlights in `highlights.json`): fill **one** of
   `youtube` (video id or full YouTube link, played via youtube-nocookie.com), `vimeo` (video id, played with Do-Not-Track) or `mp4` (URL, e.g. `/videos/skills.mp4` placed in `public/videos/`).
   For one clip of a long YouTube video, add `start` and `end` in seconds (highlights).

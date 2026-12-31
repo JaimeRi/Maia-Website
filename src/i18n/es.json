@@ -20,21 +20,19 @@
   "nav": {
     "about": "[ES TRANSLATION] About",
     "skills": "[ES TRANSLATION] Skills",
-    "stats": "[ES TRANSLATION] Stats",
-    "career": "[ES TRANSLATION] Career",
+    "stats": "[ES TRANSLATION] Bundesliga",
     "national": "[ES TRANSLATION] National Team",
     "highlights": "[ES TRANSLATION] Highlights",
-    "coaches": "[ES TRANSLATION] Coaches",
     "media": "[ES TRANSLATION] Media",
     "contact": "[ES TRANSLATION] Contact"
   },
   "hero": {
     "imageLabel": "[HERO IMAGE, 16:9]",
-    "roles": "[ES TRANSLATION] Catcher · Third base · Outfield",
+    "roles": "[ES TRANSLATION] Catcher",
     "ctaVideo": "[ES TRANSLATION] Watch skills video",
     "ctaStats": "[ES TRANSLATION] See stats",
     "ctaProfile": "[ES TRANSLATION] Download recruiting profile",
-    "text": "[ES TRANSLATION] Catcher for the Untouchables Paderborn (Softball Bundesliga) and German national teams U18 & U22."
+    "text": "[ES TRANSLATION] Catcher for the Untouchables Paderborn and the German National Teams U-18 and U-22"
   },
   "skills": {
     "title": "[ES TRANSLATION] Skills",
@@ -43,8 +41,50 @@
   },
   "about": {
     "label": "[ES TRANSLATION] About",
-    "text": "[ES TRANSLATION] Hi, I'm Maia. I started playing baseball at 11 and softball at 13. My main position is catcher, but I also play third base and outfield. I play for the Untouchables Paderborn in the Softball Bundesliga, and in 2026 I also played for the German national teams U18 and U22. I'm in 12th grade and live at the sports boarding school in Paderborn.",
-    "photoLabel": "[ABOUT PHOTO]"
+    "photoLabel": "[ABOUT PHOTO]",
+    "paragraphs": [
+      "[ES TRANSLATION] I started playing baseball at 12, and although I loved to catch from the beginning, I'll admit my pitching wasn't bad either. I played with the Berlin Wizards until I was 15. Then softball caught me, and I became the catcher for the Berlin Ravens in the local league.",
+      "[ES TRANSLATION] At 14, I was called up to the German National Team for the first time. I played my first European Championship, the U15.",
+      "[ES TRANSLATION] Then the Ravens moved up to the Bundesliga, and in 2025, at 15, I made my debut in Germany's top league.",
+      "[ES TRANSLATION] That same year I left Berlin for Paderborn. I now live at the sports boarding school and play for the Untouchables, where I played my second Bundesliga season in 2026.",
+      "[ES TRANSLATION] My days are a mix of school (Gymnasium Schloss Neuhaus, 12th grade), daily training at the sport facilities, and games on the weekends.",
+      "[ES TRANSLATION] Along the way, I've represented Germany at European Championships with both the U18 and the U22 National Teams."
+    ],
+    "statsLine": "[ES TRANSLATION] Here you can check all career stats as part of the German Baseball and Softball Federation:",
+    "federation": "[ES TRANSLATION] German Baseball and Softball Federation",
+    "milestones": {
+      "title": "[ES TRANSLATION] Honors and Milestones",
+      "count": "[ES TRANSLATION] {n} milestones",
+      "age": "[ES TRANSLATION] Age {n}",
+      "placement": "[ES TRANSLATION] {place} of {n}",
+      "wbsc": "[ES TRANSLATION] View on WBSC Europe",
+      "items": {
+        "mvpDraft": {
+          "title": "[ES TRANSLATION] MVP",
+          "detail": "[ES TRANSLATION] U18 German Bundesliga Draft"
+        },
+        "mip": {
+          "title": "[ES TRANSLATION] MIP (Most Improved Player)",
+          "detail": "[ES TRANSLATION] Untouchables, German Bundesliga"
+        },
+        "laenderpokal": {
+          "title": "[ES TRANSLATION] Second place",
+          "detail": "[ES TRANSLATION] Länderpokal U19 with NRW"
+        },
+        "u22Euro": {
+          "title": "[ES TRANSLATION] U22 German National Team",
+          "detail": "[ES TRANSLATION] European Championship, Ostrava"
+        },
+        "u18Euro": {
+          "title": "[ES TRANSLATION] U18 German National Team",
+          "detail": "[ES TRANSLATION] European Championship, Pamplona"
+        },
+        "u15Euro": {
+          "title": "[ES TRANSLATION] U15 German National Team",
+          "detail": "[ES TRANSLATION] European Championship, Prague"
+        }
+      }
+    }
   },
   "bundesliga": {
     "title": "Bundesliga 2026",
@@ -75,7 +115,9 @@
         "avg": "AVG",
         "ops": "OPS"
       }
-    }
+    },
+    "sectionTitle": "[ES TRANSLATION] German Softball Bundesliga",
+    "schedule": "[ES TRANSLATION] The complete schedule for the Bundesliga 2027 regular season can be seen here"
   },
   "statLabels": {
     "batsThrows": "[ES TRANSLATION] Bats / Throws",
@@ -85,7 +127,6 @@
     "height": "[ES TRANSLATION] Height",
     "weight": "[ES TRANSLATION] Weight",
     "birthGraduation": "[ES TRANSLATION] Birth year / Graduation year",
-    "teams": "[ES TRANSLATION] Teams",
     "avg": "AVG",
     "obp": "OBP",
     "ops": "OPS",
@@ -101,13 +142,10 @@
     "passedBalls": "[ES TRANSLATION] Passed balls",
     "runnersCaught": "[ES TRANSLATION] Runners caught stealing",
     "stolenBasesAllowed": "[ES TRANSLATION] Stolen bases allowed",
-    "caughtStealingRate": "[ES TRANSLATION] Caught-stealing rate"
-  },
-  "career": {
-    "title": "[ES TRANSLATION] Career",
-    "text": "[ES TRANSLATION] Before joining the Untouchables, Maia played her first Bundesliga season with the Berlin Ravens in 2025. In Berlin she also played for the Ravens in the Verbandsliga, the Juniorenliga and the national club competition (Deutschlandpokal), and represented Berlin/Brandenburg at several Länderpokal tournaments. She started out with the Berlin Wizards baseball team in the Jugend and Junioren leagues. Since moving to Paderborn she has also played for the Wesseling Vermins junior team and represented North Rhine-Westphalia at the most recent U19 Länderpokal.",
-    "allStats": "[ES TRANSLATION] All career stats:",
-    "allStatsLink": "[ES TRANSLATION] German Baseball and Softball Federation"
+    "caughtStealingRate": "[ES TRANSLATION] Caught-stealing rate",
+    "exitVelocity": "[ES TRANSLATION] Exit velocity",
+    "homeToFirst": "[ES TRANSLATION] Home to first",
+    "team": "[ES TRANSLATION] Team"
   },
   "national": {
     "title": "[ES TRANSLATION] German National Team",
@@ -180,29 +218,6 @@
       }
     }
   },
-  "coaches": {
-    "title": "[ES TRANSLATION] Coaches",
-    "items": [
-      {
-        "photoLabel": "[COACH PHOTO 1]",
-        "quote": "[QUOTE – SPORT DIRECTOR ABOUT MAIA]",
-        "name": "[NAME]",
-        "role": "[ES TRANSLATION] Sport Director, Sportinternat Paderborn"
-      },
-      {
-        "photoLabel": "[COACH PHOTO 2]",
-        "quote": "[QUOTE – NATIONAL TEAM U15/U18 COACH ABOUT MAIA]",
-        "name": "[NAME]",
-        "role": "[ES TRANSLATION] Coach, German National Team U15/U18"
-      },
-      {
-        "photoLabel": "[COACH PHOTO 3]",
-        "quote": "[QUOTE – NATIONAL TEAM U22 COACH ABOUT MAIA]",
-        "name": "[NAME]",
-        "role": "[ES TRANSLATION] Coach, German National Team U22"
-      }
-    ]
-  },
   "mediaKit": {
     "title": "[ES TRANSLATION] Media Kit",
     "downloadProfile": "[ES TRANSLATION] Download recruiting profile (PDF)",
@@ -236,5 +251,12 @@
     "impressumText": "[IMPRESSUM TEXT]",
     "privacyTitle": "[ES TRANSLATION] Privacy Policy",
     "privacyText": "[PRIVACY POLICY TEXT]"
+  },
+  "nextGame": {
+    "label": "[ES TRANSLATION] Next game",
+    "versus": "[ES TRANSLATION] vs.",
+    "and": "[ES TRANSLATION] and",
+    "doubleheader": "[ES TRANSLATION] doubleheader",
+    "watch": "[ES TRANSLATION] Watch live on YouTube"
   }
 }

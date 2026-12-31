@@ -45,7 +45,7 @@ const jsonLd = {
     '@type': 'SportsTeam',
     name: 'Untouchables Paderborn',
     sport: 'Softball',
-    url: media.heroLogos[0].url,
+    url: media.clubLogos.find((l) => l.name === 'Untouchables Paderborn')!.url,
   },
   ...(media.instagram ? { sameAs: [media.instagram] } : {}),
 };

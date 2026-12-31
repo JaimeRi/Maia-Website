@@ -1,0 +1,94 @@
+---
+/** "Honors and Milestones": closed by default, native <details> so it works with keyboard and without scripts. */
+import { t, type Lang } from '../lib/i18n';
+import { FLAGS } from '../lib/flags';
+import years from '../data/milestones.json';
+
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const m = d.about.milestones;
+type Entry = { id: string; host?: string; placement?: string; teams?: number; url?: string };
+const total = years.reduce((n, y) => n + y.items.length, 0);
+---
+<details class="ms">
+  <summary class="ms__summary">
+    <h3 class="ms__title">{m.title}</h3>
+    <span class="ms__count">{m.count.replace('{n}', String(total))}</span>
+    <svg class="ms__plus" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h14" /><path class="ms__plus-v" d="M10 3v14" /></svg>
+  </summary>
+  <div class="ms__body">
+    <ol class="ms__years">
+      {years.map((y) => (
+        <li class="ms__year">
+          <h4 class="display">{y.year}</h4>
+          <ul>
+            {(y.items as Entry[]).map((e) => {
+              const text = m.items[e.id as keyof typeof m.items];
+              const country = d.national.countries[e.host as keyof typeof d.national.countries];
+              return (
+                <li class="ms__entry">
+                  <p class="ms__name">{text.title}</p>
+                  <p class="ms__detail">{text.detail} · {m.age.replace('{n}', String(y.age))}</p>
+                  {e.host && (
+                    <p class="ms__meta">
+                      <span class="ms__flag" role="img" aria-label={country} title={country} set:html={FLAGS[e.host]} />
+                      <span class="ms__badge">{m.placement.replace('{place}', e.placement!).replace('{n}', String(e.teams))}</span>
+                      <a href={e.url} target="_blank" rel="noopener">{m.wbsc}<span class="visually-hidden">: {text.title}</span></a>
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</details>
+
+<style>
+  .ms { border-radius: var(--radius-card-s); background: var(--color-panel); interpolate-size: allow-keywords; }
+  .ms__summary {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 64px; padding: 14px 18px;
+    cursor: pointer; list-style: none; border-radius: var(--radius-card-s);
+  }
+  .ms__summary::-webkit-details-marker { display: none; }
+  .ms__title { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.2; }
+  .ms__count { margin-left: auto; font-size: 13px; color: var(--color-text-muted); white-space: nowrap; }
+  .ms__plus { flex: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+  .ms__plus-v { transform-origin: 10px 10px; }
+  .ms[open] .ms__plus-v { transform: scaleY(0); }
+  .ms__body { padding: 4px 18px 20px; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .ms__year + .ms__year { margin-top: 20px; }
+  .ms__year h4 { margin: 0 0 10px; font-size: 26px; font-weight: 700; }
+  .ms__year ul { margin-left: 5px; border-left: 1px solid var(--color-slate); }
+  .ms__entry { position: relative; padding: 0 0 18px 22px; }
+  .ms__entry:last-child { padding-bottom: 0; }
+  .ms__entry::before {
+    content: ''; position: absolute; left: -5px; top: 7px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--color-text); box-shadow: 0 0 0 4px var(--color-panel);
+  }
+  .ms__name { font-weight: 600; line-height: 1.35; }
+  .ms__detail { margin-top: 2px; font-size: 13px; color: var(--color-text-muted); }
+  .ms__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; font-size: 13px; }
+  .ms__flag { display: inline-flex; width: 24px; height: 16px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--color-steel); }
+  .ms__flag :global(svg) { width: 100%; height: 100%; }
+  .ms__badge { padding: 3px 10px; border-radius: var(--radius-pill); box-shadow: 0 0 0 1px var(--color-slate); font-weight: 600; }
+  .ms__meta a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ms::details-content { block-size: 0; overflow: clip; transition: block-size .35s ease, content-visibility .35s allow-discrete; }
+    .ms[open]::details-content { block-size: auto; }
+    .ms[open] .ms__body { animation: ms-in .35s ease both; }
+    .ms__plus-v { transition: transform .25s ease; }
+  }
+  @keyframes ms-in { from { opacity: 0; transform: translateY(-6px); } }
+  @media (min-width: 1024px) {
+    .ms__summary { min-height: 76px; padding: 18px 28px; }
+    .ms__title { font-size: 23px; }
+    .ms__body { padding: 8px 28px 28px; }
+  }
+</style>
