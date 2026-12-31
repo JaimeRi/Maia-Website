@@ -2,7 +2,7 @@
 import Media from '../components/Media.astro';
 import NextGame from '../components/NextGame.astro';
 import StatsChart from '../components/StatsChart.astro';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import stats from '../data/stats.json';
 import media from '../data/media.json';
 
@@ -25,7 +25,7 @@ const b = stats.bundesliga;
   <div class="band__photo">
     <Media
       src={media.statsBackground.src}
-      alt={media.statsBackground.alt}
+      alt={altText(Astro.props.lang, media.statsBackground.alt)}
       label={d.bundesliga.backgroundLabel}
       ratio="2 / 3"
       sizes="(min-width: 1100px) 640px, min(115vw, 560px)"

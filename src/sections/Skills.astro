@@ -1,6 +1,6 @@
 ---
 import VideoEmbed from '../components/VideoEmbed.astro';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import stats from '../data/stats.json';
 import media from '../data/media.json';
 
@@ -19,7 +19,7 @@ const v = media.skillsVideo;
         vimeo={v.vimeo}
         mp4={v.mp4}
         poster={v.poster}
-        posterAlt={v.posterAlt}
+        posterAlt={altText(Astro.props.lang, v.posterAlt)}
         id="skills"
         ratio="9 / 16"
         placeholderAlign="bottom"

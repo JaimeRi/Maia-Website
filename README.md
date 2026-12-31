@@ -78,6 +78,8 @@ Anything still in `[BRACKETS]` is a placeholder and shows as a grey box or brack
 
 ## Adding or finishing a translation
 
+Image descriptions are translated in `src/i18n/alt-texts.json`, keyed by the English `alt` in `media.json`; if you change an English one, change its key there too.
+
 `/` is English, `/de/` German, `/es/` Spanish. `de.json` and `es.json` currently contain the English text marked
 `[DE TRANSLATION]` / `[ES TRANSLATION]`. To translate, replace each marked string (and remove the marker).
 Placeholders, names, numbers and AVG/OBP/OPS/SLG/RBI stay as they are.

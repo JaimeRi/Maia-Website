@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Media from '../components/Media.astro';
 import Milestones from '../components/Milestones.astro';
 import { findAsset } from '../lib/assets';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import media from '../data/media.json';
 
 interface Props { lang: Lang }
@@ -23,7 +23,7 @@ const federation = findAsset('logos/dbv.svg')!;
       </div>
       <Media
         src={media.about.src}
-        alt={media.about.alt}
+        alt={altText(Astro.props.lang, media.about.alt)}
         label={d.about.photoLabel}
         ratio="4 / 5"
         sizes="(min-width: 1024px) 460px, 100vw"

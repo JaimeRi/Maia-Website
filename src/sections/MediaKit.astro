@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import { findAsset } from '../lib/assets';
 import media from '../data/media.json';
 
@@ -18,7 +18,7 @@ const photos = await Promise.all(
     const label = d.mediaKit.photoLabel.replace('{n}', String(i + 1));
     const asset = findAsset(p.src);
     const large = asset ? await getImage({ src: asset, width: Math.min(asset.width, 2000), format: 'webp' }) : undefined;
-    return { ...p, label, large: large?.src, alt: p.alt || '[ALT TEXT]', by: p.credit ? photographers[p.credit] : undefined };
+    return { ...p, label, large: large?.src, alt: p.alt ? altText(Astro.props.lang, p.alt) : '[ALT TEXT]', by: p.credit ? photographers[p.credit] : undefined };
   }),
 );
 ---

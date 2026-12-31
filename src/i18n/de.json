@@ -1,46 +1,46 @@
 {
   "seo": {
-    "title": "[DE TRANSLATION] Maia García Sacharow – Catcher, Softball Bundesliga",
+    "title": "Maia García Sacharow – Catcherin, Softball-Bundesliga",
     "description": "[META DESCRIPTION]",
     "ogImageAlt": "[OG IMAGE]"
   },
   "ui": {
-    "skipToContent": "[DE TRANSLATION] Skip to content",
-    "mainNav": "[DE TRANSLATION] Main",
-    "footerNav": "[DE TRANSLATION] Footer",
-    "language": "[DE TRANSLATION] Language",
-    "openMenu": "[DE TRANSLATION] Open menu",
-    "closeMenu": "[DE TRANSLATION] Close menu",
-    "close": "[DE TRANSLATION] Close",
-    "playVideo": "[DE TRANSLATION] Play video",
-    "enlargePhoto": "[DE TRANSLATION] Enlarge photo",
-    "previousPhoto": "[DE TRANSLATION] Previous photo",
-    "nextPhoto": "[DE TRANSLATION] Next photo"
+    "skipToContent": "Zum Inhalt springen",
+    "mainNav": "Hauptmenü",
+    "footerNav": "Fußzeile",
+    "language": "Sprache",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "close": "Schließen",
+    "playVideo": "Video abspielen",
+    "enlargePhoto": "Foto vergrößern",
+    "previousPhoto": "Vorheriges Foto",
+    "nextPhoto": "Nächstes Foto"
   },
   "nav": {
-    "about": "[DE TRANSLATION] About",
-    "skills": "[DE TRANSLATION] Skills",
+    "about": "Über mich",
+    "skills": "Skills",
     "stats": "Bundesliga",
-    "national": "[DE TRANSLATION] National Team",
-    "highlights": "[DE TRANSLATION] Highlights",
-    "media": "[DE TRANSLATION] Media",
-    "contact": "[DE TRANSLATION] Contact"
+    "national": "Nationalteam",
+    "highlights": "Highlights",
+    "media": "Medien",
+    "contact": "Kontakt"
   },
   "hero": {
     "imageLabel": "[HERO IMAGE, 16:9]",
     "roles": "Catcherin",
-    "ctaVideo": "[DE TRANSLATION] Watch skills video",
-    "ctaStats": "[DE TRANSLATION] See stats",
-    "ctaProfile": "[DE TRANSLATION] Download recruiting profile",
+    "ctaVideo": "Skills-Video ansehen",
+    "ctaStats": "Statistiken ansehen",
+    "ctaProfile": "Recruiting-Profil herunterladen",
     "text": "Catcherin der Untouchables Paderborn und der deutschen Nationalmannschaften U-18 und U-22"
   },
   "skills": {
-    "title": "[DE TRANSLATION] Skills",
+    "title": "Skills",
     "videoLabel": "[POSTER IMAGE, 9:16]",
-    "videoTitle": "[DE TRANSLATION] Skills video"
+    "videoTitle": "Skills-Video"
   },
   "about": {
-    "label": "[DE TRANSLATION] About",
+    "label": "Über mich",
     "photoLabel": "[ABOUT PHOTO]",
     "paragraphs": [
       "Mit 12 habe ich angefangen, Baseball zu spielen. Obwohl ich von Anfang an am liebsten gefangen habe, muss ich zugeben, dass auch mein Pitching nicht schlecht war. Bis ich 15 war, habe ich bei den Berlin Wizards gespielt. Dann hat mich der Softball gepackt, und ich wurde Catcherin der Berlin Ravens in der lokalen Liga.",
@@ -88,30 +88,30 @@
   },
   "bundesliga": {
     "title": "Bundesliga 2026",
-    "subtitle": "[DE TRANSLATION] 20 games in regular season",
+    "subtitle": "20 Spiele in der Hauptrunde",
     "backgroundLabel": "[BACKGROUND IMAGE – player centred]",
-    "offense": "[DE TRANSLATION] Offense",
-    "defense": "[DE TRANSLATION] Defense",
-    "officialStats": "[DE TRANSLATION] Official stats:",
+    "offense": "Offensive",
+    "defense": "Defensive",
+    "officialStats": "Offizielle Statistiken:",
     "officialStatsLink": "baseball-softball.de › Softball Bundesliga Nord",
     "chart": {
-      "title": "[DE TRANSLATION] Bundesliga Nord (2026 Regular Season)",
-      "statPicker": "[DE TRANSLATION] Stat",
-      "replay": "[DE TRANSLATION] Replay",
-      "perGame": "[DE TRANSLATION] {stat} per game",
-      "cumulative": "[DE TRANSLATION] {stat} (cumulative)",
-      "seasonToDate": "[DE TRANSLATION] {stat} (season to date)",
-      "thisGame": "[DE TRANSLATION] This game",
-      "notPlayed": "[DE TRANSLATION] Not played",
-      "tableCaption": "[DE TRANSLATION] Bundesliga Nord (2026 Regular Season)",
-      "game": "[DE TRANSLATION] Game",
+      "title": "Bundesliga Nord (Hauptrunde 2026)",
+      "statPicker": "Statistik",
+      "replay": "Erneut abspielen",
+      "perGame": "{stat} pro Spiel",
+      "cumulative": "{stat} (kumuliert)",
+      "seasonToDate": "{stat} (im Saisonverlauf)",
+      "thisGame": "Dieses Spiel",
+      "notPlayed": "Nicht gespielt",
+      "tableCaption": "Bundesliga Nord (Hauptrunde 2026)",
+      "game": "Spiel",
       "stats": {
-        "hits": "[DE TRANSLATION] Hits",
+        "hits": "Hits",
         "rbi": "RBI",
-        "runs": "[DE TRANSLATION] Runs",
-        "atBats": "[DE TRANSLATION] At bats",
-        "strikeouts": "[DE TRANSLATION] Strikeouts",
-        "walks": "[DE TRANSLATION] Walks",
+        "runs": "Runs",
+        "atBats": "At Bats",
+        "strikeouts": "Strikeouts",
+        "walks": "Walks",
         "avg": "AVG",
         "ops": "OPS"
       }
@@ -120,136 +120,136 @@
     "schedule": "Den kompletten Spielplan der Bundesliga-Hauptrunde 2027 findest du hier"
   },
   "statLabels": {
-    "batsThrows": "[DE TRANSLATION] Bats / Throws",
-    "popTime": "[DE TRANSLATION] Pop time",
-    "throwingSpeed": "[DE TRANSLATION] Throwing speed",
-    "dash60": "[DE TRANSLATION] 60-yard dash",
-    "height": "[DE TRANSLATION] Height",
-    "weight": "[DE TRANSLATION] Weight",
-    "birthGraduation": "[DE TRANSLATION] Birth year / Graduation year",
+    "batsThrows": "Schlag- / Wurfhand",
+    "popTime": "Pop Time",
+    "throwingSpeed": "Wurfgeschwindigkeit",
+    "dash60": "60-Yard-Sprint",
+    "height": "Größe",
+    "weight": "Gewicht",
+    "birthGraduation": "Geburtsjahr / Abschlussjahr",
     "avg": "AVG",
     "obp": "OBP",
     "ops": "OPS",
-    "stolenBases": "[DE TRANSLATION] Stolen bases",
-    "runs": "[DE TRANSLATION] Runs",
-    "hits": "[DE TRANSLATION] Hits",
+    "stolenBases": "Gestohlene Bases",
+    "runs": "Runs",
+    "hits": "Hits",
     "rbi": "RBI",
-    "homeRuns": "[DE TRANSLATION] Home runs",
-    "doubles": "[DE TRANSLATION] Doubles",
-    "triples": "[DE TRANSLATION] Triples",
+    "homeRuns": "Home Runs",
+    "doubles": "Doubles",
+    "triples": "Triples",
     "slg": "SLG",
-    "fielding": "[DE TRANSLATION] Fielding",
-    "passedBalls": "[DE TRANSLATION] Passed balls",
-    "runnersCaught": "[DE TRANSLATION] Runners caught stealing",
-    "stolenBasesAllowed": "[DE TRANSLATION] Stolen bases allowed",
-    "caughtStealingRate": "[DE TRANSLATION] Caught-stealing rate",
+    "fielding": "Fielding",
+    "passedBalls": "Passed Balls",
+    "runnersCaught": "Beim Stehlen erwischte Läufer",
+    "stolenBasesAllowed": "Zugelassene gestohlene Bases",
+    "caughtStealingRate": "Caught-Stealing-Quote",
     "exitVelocity": "Exit Velocity",
     "homeToFirst": "Home to First",
     "team": "Team"
   },
   "national": {
-    "title": "[DE TRANSLATION] German National Team",
+    "title": "Deutsche Nationalmannschaft",
     "photoLabel": "[PHOTO – national team uniform]",
-    "photoCredit": "[DE TRANSLATION] Photo:",
+    "photoCredit": "Foto:",
     "photographer": "© Patrick Mohr",
-    "colYear": "[DE TRANSLATION] Year",
-    "colTournament": "[DE TRANSLATION] Tournament",
-    "source": "[DE TRANSLATION] Official WBSC Europe tournament statistics (national team)",
-    "sourceLink": "[DE TRANSLATION] Maia's WBSC profile",
-    "host": "[DE TRANSLATION] Host country",
+    "colYear": "Jahr",
+    "colTournament": "Turnier",
+    "source": "Offizielle Turnierstatistiken von WBSC Europe (Nationalmannschaft)",
+    "sourceLink": "Maias WBSC-Profil",
+    "host": "Gastgeberland",
     "countries": {
-      "CZ": "[DE TRANSLATION] Czech Republic",
-      "ES": "[DE TRANSLATION] Spain",
-      "FR": "[DE TRANSLATION] France"
+      "CZ": "Tschechien",
+      "ES": "Spanien",
+      "FR": "Frankreich"
     }
   },
   "highlights": {
-    "title": "[DE TRANSLATION] Game Highlights",
-    "showAll": "[DE TRANSLATION] Show all highlights",
-    "showFewer": "[DE TRANSLATION] Show fewer",
+    "title": "Spiel-Highlights",
+    "showAll": "Alle Highlights anzeigen",
+    "showFewer": "Weniger anzeigen",
     "items": {
       "caughtStealing": {
-        "title": "[DE TRANSLATION] Caught Stealing",
-        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Italy"
+        "title": "Caught Stealing",
+        "caption": "Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Italien"
       },
       "caughtStealingThird": {
-        "title": "[DE TRANSLATION] Caught Stealing (third base)",
-        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Hamburg Knights"
+        "title": "Caught Stealing (dritte Base)",
+        "caption": "Bundesliga-Spiel 2026 gegen die Hamburg Knights"
       },
       "band": {
-        "title": "[DE TRANSLATION] Band",
-        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+        "title": "Bunt",
+        "caption": "Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Irland"
       },
       "sacrificeFly": {
-        "title": "[DE TRANSLATION] Sacrifice fly",
-        "caption": "[DE TRANSLATION] Bundesliga game 2026 against Cologne Cardinals"
+        "title": "Sacrifice Fly",
+        "caption": "Bundesliga-Spiel 2026 gegen die Cologne Cardinals"
       },
       "homeRunTriple": {
-        "title": "[DE TRANSLATION] Home run triple",
-        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Wesseling Vermins"
+        "title": "Home-Run-Triple",
+        "caption": "Bundesliga-Spiel 2026 gegen die Wesseling Vermins"
       },
       "grandSlam": {
-        "title": "[DE TRANSLATION] Grand Slam",
-        "caption": "[DE TRANSLATION] Bundesliga game 2026 against the Wesseling Vermins"
+        "title": "Grand Slam",
+        "caption": "Bundesliga-Spiel 2026 gegen die Wesseling Vermins"
       },
       "double": {
-        "title": "[DE TRANSLATION] Double",
-        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+        "title": "Double",
+        "caption": "Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Irland"
       },
       "doubleRbi": {
-        "title": "[DE TRANSLATION] Double 1 RBI",
-        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Italy"
+        "title": "Double, 1 RBI",
+        "caption": "Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Italien"
       },
       "tripleRbi": {
-        "title": "[DE TRANSLATION] Triple 1 RBI",
-        "caption": "[DE TRANSLATION] Europe Cup 2026 playing with the U22 German National Team against Ireland"
+        "title": "Triple, 1 RBI",
+        "caption": "Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Irland"
       },
       "tripleU18": {
-        "title": "[DE TRANSLATION] Triple",
-        "caption": "[DE TRANSLATION] Europe Cup 2025 playing with the U18 German National Team against Great Britain"
+        "title": "Triple",
+        "caption": "Europacup 2025 mit der deutschen U18-Nationalmannschaft gegen Großbritannien"
       },
       "tripleU15": {
-        "title": "[DE TRANSLATION] Triple",
-        "caption": "[DE TRANSLATION] Europe Cup 2024 playing with the U15 German National Team against Croatia"
+        "title": "Triple",
+        "caption": "Europacup 2024 mit der deutschen U15-Nationalmannschaft gegen Kroatien"
       },
       "homeRunInside": {
-        "title": "[DE TRANSLATION] Inside-the-park home run",
-        "caption": "[DE TRANSLATION] Europe Cup 2024 playing with the U15 German National Team against Croatia"
+        "title": "Inside-the-Park-Home-Run",
+        "caption": "Europacup 2024 mit der deutschen U15-Nationalmannschaft gegen Kroatien"
       }
     }
   },
   "mediaKit": {
-    "title": "[DE TRANSLATION] Media Kit",
-    "downloadProfile": "[DE TRANSLATION] Download recruiting profile (PDF)",
-    "downloadPhotos": "[DE TRANSLATION] Download photo pack",
+    "title": "Medienbereich",
+    "downloadProfile": "Recruiting-Profil herunterladen (PDF)",
+    "downloadPhotos": "Fotopaket herunterladen",
     "photoLabel": "[PHOTO {n}]"
   },
   "contact": {
-    "title": "[DE TRANSLATION] Contact",
-    "name": "[DE TRANSLATION] Name",
-    "email": "[DE TRANSLATION] Email",
-    "message": "[DE TRANSLATION] Message",
-    "consent": "[DE TRANSLATION] I agree to the {privacy policy}",
-    "send": "[DE TRANSLATION] Send",
-    "honeypot": "[DE TRANSLATION] Leave this field empty",
-    "errorName": "[DE TRANSLATION] Please enter your name.",
-    "errorEmail": "[DE TRANSLATION] Please enter a valid email address.",
-    "errorMessage": "[DE TRANSLATION] Please enter a message.",
-    "errorConsent": "[DE TRANSLATION] Please agree to the privacy policy.",
-    "sending": "[DE TRANSLATION] Sending…",
-    "success": "[DE TRANSLATION] Thank you. Your message has been sent.",
-    "error": "[DE TRANSLATION] Sorry, your message could not be sent. Please try again later."
+    "title": "Kontakt",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "consent": "Ich stimme der {Datenschutzerklärung} zu",
+    "send": "Senden",
+    "honeypot": "Dieses Feld leer lassen",
+    "errorName": "Bitte gib deinen Namen ein.",
+    "errorEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "errorMessage": "Bitte gib eine Nachricht ein.",
+    "errorConsent": "Bitte stimme der Datenschutzerklärung zu.",
+    "sending": "Wird gesendet …",
+    "success": "Danke. Deine Nachricht wurde gesendet.",
+    "error": "Deine Nachricht konnte leider nicht gesendet werden. Bitte versuche es später noch einmal."
   },
   "footer": {
     "copyright": "© [YEAR] Maia García Sacharow",
     "impressum": "Impressum",
-    "privacy": "[DE TRANSLATION] Privacy Policy",
+    "privacy": "Datenschutzerklärung",
     "instagram": "Instagram"
   },
   "legal": {
     "impressumTitle": "Impressum",
     "impressumText": "[IMPRESSUM TEXT]",
-    "privacyTitle": "[DE TRANSLATION] Privacy Policy",
+    "privacyTitle": "Datenschutzerklärung",
     "privacyText": "[PRIVACY POLICY TEXT]"
   },
   "nextGame": {

@@ -31,7 +31,7 @@
 | Footer | `[YEAR]` (the Instagram link appears once `media.json` → `instagram` is set) |
 | Legal | `[IMPRESSUM TEXT]`, `[PRIVACY POLICY TEXT]` |
 | All images | `[ALT TEXT]` descriptions |
-| Languages | German and Spanish copy: every string marked `[DE TRANSLATION]` / `[ES TRANSLATION]` in `src/i18n/de.json` / `es.json` |
+| Languages | German and Spanish are drafted and need your check (`TRANSLATIONS-NEEDED.md`). Image descriptions are in `src/i18n/alt-texts.json` |
 
 ## Technical notes
 

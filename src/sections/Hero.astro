@@ -1,7 +1,7 @@
 ---
 import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import media from '../data/media.json';
 
 interface Props { lang: Lang }
@@ -16,7 +16,7 @@ const d = t(Astro.props.lang);
   <div class="hero__visual">
     <Media
       src={media.hero.src}
-      alt={media.hero.alt}
+      alt={altText(Astro.props.lang, media.hero.alt)}
       label={d.hero.imageLabel}
       priority
       sizes="(min-width: 1024px) 100vw, 200vw"

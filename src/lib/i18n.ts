@@ -1,3 +1,4 @@
+import altTexts from '../i18n/alt-texts.json';
 import en from '../i18n/en.json';
 import de from '../i18n/de.json';
 import es from '../i18n/es.json';
@@ -28,3 +29,8 @@ export function pagePath(lang: Lang, page: '' | 'impressum' | 'privacy'): string
 
 /** Section ids, in menu order (the page itself shows Skills before About). */
 export const menuOrder = ['skills', 'about', 'stats', 'national', 'highlights', 'media', 'contact'] as const;
+
+/** Image description in the page's language; the English one (from media.json) is the lookup key. */
+export function altText(lang: Lang, text: string): string {
+  return (altTexts as Record<string, Partial<Record<Lang, string>>>)[text]?.[lang] ?? text;
+}

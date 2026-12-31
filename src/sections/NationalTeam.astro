@@ -1,7 +1,7 @@
 ---
 import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
-import { t, type Lang } from '../lib/i18n';
+import { t, type Lang, altText } from '../lib/i18n';
 import media from '../data/media.json';
 import { FLAGS } from '../lib/flags';
 // Tournament stats come straight from the CSV (one row per tournament). Edit the CSV to update the table.
@@ -58,7 +58,7 @@ const fmt = (v: string) => v.trim().replace(/^0(?=\.\d)/, '');
     <div class="national__grid">
       <figure class="national__photo">
         {/* The photo is cropped (object-fit: cover) from a landscape image, so on desktop the image is drawn about 700px wide even though the column is 300px: "sizes" must say so or the browser picks a too-small file. */}
-        <Media src={media.nationalTeam.src} alt={media.nationalTeam.alt} label={n.photoLabel} sizes="(min-width: 1024px) 720px, 100vw" class="national__media" imgClass="national__img" />
+        <Media src={media.nationalTeam.src} alt={altText(Astro.props.lang, media.nationalTeam.alt)} label={n.photoLabel} sizes="(min-width: 1024px) 720px, 100vw" class="national__media" imgClass="national__img" />
         <figcaption>{n.photoCredit} <a href={media.photographerUrl} rel="noopener">{n.photographer}</a></figcaption>
       </figure>
 
