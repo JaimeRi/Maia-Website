@@ -125,11 +125,11 @@ Drafted translations of the 38 texts from the last update. Correct them in `src/
 | `highlights.items.caughtStealing.caption` | Europe Cup 2026 playing with the U22 German National Team against Italy | Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Italien | Copa de Europa 2026 con la selección alemana U22 contra Italia |
 | `highlights.items.caughtStealingThird.title` | Caught Stealing (third base) | Caught Stealing (dritte Base) | Atrapada robando (tercera base) |
 | `highlights.items.caughtStealingThird.caption` | Bundesliga game 2026 against the Hamburg Knights | Bundesliga-Spiel 2026 gegen die Hamburg Knights | Partido de la Bundesliga 2026 contra las Hamburg Knights |
-| `highlights.items.band.title` | Band | Bunt | Toque |
+| `highlights.items.band.title` | Bunt | Bunt | Toque |
 | `highlights.items.band.caption` | Europe Cup 2026 playing with the U22 German National Team against Ireland | Europacup 2026 mit der deutschen U22-Nationalmannschaft gegen Irland | Copa de Europa 2026 con la selección alemana U22 contra Irlanda |
 | `highlights.items.sacrificeFly.title` | Sacrifice fly | Sacrifice Fly | Elevado de sacrificio |
 | `highlights.items.sacrificeFly.caption` | Bundesliga game 2026 against Cologne Cardinals | Bundesliga-Spiel 2026 gegen die Cologne Cardinals | Partido de la Bundesliga 2026 contra las Cologne Cardinals |
-| `highlights.items.homeRunTriple.title` | Home run triple | Home-Run-Triple | Jonrón triple |
+| `highlights.items.homeRunTriple.title` | Three-run home run | Drei-Run-Home-Run | Jonrón de tres carreras |
 | `highlights.items.homeRunTriple.caption` | Bundesliga game 2026 against the Wesseling Vermins | Bundesliga-Spiel 2026 gegen die Wesseling Vermins | Partido de la Bundesliga 2026 contra las Wesseling Vermins |
 | `highlights.items.grandSlam.title` | Grand Slam | Grand Slam | Grand slam |
 | `highlights.items.grandSlam.caption` | Bundesliga game 2026 against the Wesseling Vermins | Bundesliga-Spiel 2026 gegen die Wesseling Vermins | Partido de la Bundesliga 2026 contra las Wesseling Vermins |
